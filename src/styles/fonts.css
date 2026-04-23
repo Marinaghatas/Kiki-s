@@ -1,0 +1,67 @@
+/*
+ * KIKI'S Summer 2026 — typography stack (brand guidelines, page 8)
+ *
+ *   Headlines / logo        → Roc Grotesk Wide (Black & Medium, ALL CAPS)
+ *   Main body + titles      → Roc Grotesk (Thin / Regular / ExtraBold)
+ *   Subheaders              → Awesome Serif Italic Tall (Title Case)
+ *   Accent script           → Scribo Brush Pro (lowercase, rarely alone)
+ *
+ * The licensed brand fonts aren't on Google Fonts. We load the closest free
+ * analogues and alias them to the brand family names so the app references
+ * them transparently. Drop the licensed files into /public/fonts later and
+ * override the @font-face src — no component changes needed.
+ *
+ *   Roc Grotesk Wide (Black)  → Bowlby One (ultra wide, heavy display)
+ *   Roc Grotesk Wide (Medium) → Chivo Black / Archivo Black
+ *   Roc Grotesk (body)        → Archivo (variable 100–900)
+ *   Awesome Serif Italic Tall → DM Serif Display Italic
+ *   Scribo Brush Pro          → Caveat Brush / Homemade Apple
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:ital,wght@0,100..900;1,100..900&family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Caveat+Brush&family=Homemade+Apple&display=swap');
+
+/* ---- Roc Grotesk Wide (for headlines, logo, accents) ---- */
+@font-face {
+  font-family: 'Roc Grotesk Wide';
+  src: local('Bowlby One');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 100%;
+}
+@font-face {
+  font-family: 'Roc Grotesk Wide';
+  src: local('Archivo Black');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Roc Grotesk (body face — thin / regular / extrabold) ---- */
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: local('Archivo');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Awesome Serif Italic Tall (subheaders — Title Case) ---- */
+@font-face {
+  font-family: 'Awesome Serif';
+  src: local('DM Serif Display');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---- Scribo Brush Pro (accent script) ---- */
+@font-face {
+  font-family: 'Scribo Brush Pro';
+  src: local('Caveat Brush'), local('Homemade Apple');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html { scroll-behavior: smooth; }

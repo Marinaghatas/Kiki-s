@@ -1,0 +1,171 @@
+import { ReactNode, useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion, Variants } from "motion/react";
+
+/* ---------- timing ---------- */
+const EASE = [0.22, 1, 0.36, 1] as const; // fast-out-slow-in, modern & calm
+
+/* ---------- Reveal: fades + slides in when it enters the viewport ---------- */
+type RevealProps = {
+  children: ReactNode;
+  delay?: number;
+  y?: number;
+  className?: string;
+  once?: boolean;
+  as?: "div" | "section" | "span" | "h1" | "h2" | "h3" | "p" | "article";
+};
+
+export function Reveal({
+  children,
+  delay = 0,
+  y = 28,
+  className,
+  once = true,
+  as = "div",
+}: RevealProps) {
+  const reduce = useReducedMotion();
+  const MotionTag = motion[as] as any;
+  return (
+    <MotionTag
+      initial={reduce ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, amount: 0.25 }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
+      className={className}
+    >
+      {children}
+    </MotionTag>
+  );
+}
+
+/* ---------- Stagger container + Item ---------- */
+export const staggerParent: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+export const staggerItem: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
+
+export function Stagger({
+  children,
+  className,
+  amount = 0.2,
+}: {
+  children: ReactNode;
+  className?: string;
+  amount?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      variants={staggerParent}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+export function StaggerItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div className={className} variants={staggerItem}>
+      {children}
+    </motion.div>
+  );
+}
+
+/* ---------- Parallax: translate on scroll ---------- */
+export function Parallax({
+  children,
+  amount = 80,
+  className,
+}: {
+  children: ReactNode;
+  amount?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [amount, -amount]);
+  return (
+    <motion.div
+      ref={ref}
+      style={reduce ? undefined : { y }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ---------- HoverLift: subtle card hover ---------- */
+export function HoverLift({
+  children,
+  className,
+  lift = 6,
+}: {
+  children: ReactNode;
+  className?: string;
+  lift?: number;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      whileHover={reduce ? undefined : { y: -lift }}
+      transition={{ duration: 0.4, ease: EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ---------- TextMask: words animate up one-by-one ---------- */
+export function TextMask({
+  text,
+  className,
+  delay = 0,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  const words = text.split(" ");
+  return (
+    <span className={className} style={{ display: "inline-block" }}>
+      {words.map((w, i) => (
+        <span
+          key={i}
+          style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}
+        >
+          <motion.span
+            initial={reduce ? false : { y: "100%" }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.8,
+              delay: delay + i * 0.06,
+              ease: EASE,
+            }}
+            style={{ display: "inline-block", paddingRight: "0.28em" }}
+          >
+            {w}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}

@@ -1,0 +1,63 @@
+import { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+interface CategoryCardProps {
+  icon: ReactNode;
+  title: string;
+  description: string;
+  image: string;
+  tone?: "cream" | "terracotta" | "blush" | "ink" | "yellow" | "sky";
+}
+
+const tones: Record<NonNullable<CategoryCardProps["tone"]>, string> = {
+  cream: "bg-[var(--kiki-cream)] text-[var(--kiki-ink)]",
+  terracotta: "bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)]",
+  blush: "bg-[var(--kiki-blush)] text-[var(--kiki-ink)]",
+  ink: "bg-[var(--kiki-ink)] text-[var(--kiki-cream)]",
+  yellow: "bg-[var(--kiki-yellow)] text-[var(--kiki-ink)]",
+  sky: "bg-[var(--kiki-sky)] text-[var(--kiki-ink)]",
+};
+
+export function CategoryCard({
+  icon,
+  title,
+  description,
+  image,
+  tone = "cream",
+}: CategoryCardProps) {
+  return (
+    <article
+      className={`group relative rounded-[2rem] p-6 md:p-7 flex flex-col justify-between min-h-[22rem] overflow-hidden border border-[var(--border)] transition-transform duration-500 hover:-translate-y-1 ${tones[tone]}`}
+    >
+      <div className="flex items-start justify-between">
+        <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-current/10 backdrop-blur-sm">
+          <span className="opacity-90">{icon}</span>
+        </span>
+        <ArrowUpRight className="opacity-60 group-hover:opacity-100 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
+      </div>
+
+      <div className="relative mt-6 rounded-2xl overflow-hidden aspect-[16/10]">
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          style={{ filter: "saturate(0.9) contrast(1.02)" }}
+        />
+      </div>
+
+      <div className="mt-5">
+        <h3
+          className="text-2xl md:text-3xl uppercase leading-none"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 900, letterSpacing: "-0.02em" }}
+        >
+          {title}
+        </h3>
+        <p className="kiki-serif-italic text-base mt-2 opacity-80 max-w-xs">
+          {description}
+        </p>
+      </div>
+    </article>
+  );
+}

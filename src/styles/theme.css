@@ -1,0 +1,216 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+
+  /* ============================================================
+     KIKI'S SUMMER 2026 — Brand tokens (from PDF guidelines)
+     ============================================================ */
+
+  /* Primary palette (page 7) */
+  --kiki-cream:      #FCF8EF;   /* primary surface */
+  --kiki-yellow:     #FFDC4A;   /* accent / "Beach" script */
+  --kiki-terracotta: #E35F40;   /* hero brand color */
+  --kiki-blush:      #FFBFBE;   /* soft surfaces / cover */
+  --kiki-sky:        #7FB0E7;   /* secondary */
+
+  /* Secondary palette (page 6) */
+  --kiki-soft-pink:  #FFCFCF;
+  --kiki-brown:      #6B4F2E;
+  --kiki-sunny:      #EEEA6A;
+  --kiki-citron:     #C6C666;
+  --kiki-teal:       #2A9D8F;
+  --kiki-pale-blue:  #BEE3F4;
+  --kiki-rose:       #F0A1C2;
+  --kiki-ink:        #111111;
+
+  /* Semantic aliases used throughout the app */
+  --background: var(--kiki-cream);
+  --foreground: var(--kiki-ink);
+  --card: #ffffff;
+  --card-foreground: var(--kiki-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--kiki-ink);
+  --primary: var(--kiki-terracotta);
+  --primary-foreground: var(--kiki-cream);
+  --secondary: var(--kiki-blush);
+  --secondary-foreground: var(--kiki-ink);
+  --muted: var(--kiki-soft-pink);
+  --muted-foreground: #5a4a42;
+  --accent: var(--kiki-yellow);
+  --accent-foreground: var(--kiki-ink);
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(17, 17, 17, 0.12);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #e6ddcf;
+  --font-weight-thin: 200;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+  --ring: var(--kiki-terracotta);
+
+  --chart-1: var(--kiki-terracotta);
+  --chart-2: var(--kiki-yellow);
+  --chart-3: var(--kiki-blush);
+  --chart-4: var(--kiki-sky);
+  --chart-5: var(--kiki-brown);
+
+  --radius: 1rem;
+
+  --sidebar: var(--kiki-cream);
+  --sidebar-foreground: var(--kiki-ink);
+  --sidebar-primary: var(--kiki-terracotta);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--kiki-blush);
+  --sidebar-accent-foreground: var(--kiki-ink);
+  --sidebar-border: rgba(17, 17, 17, 0.1);
+  --sidebar-ring: var(--kiki-terracotta);
+
+  /* Legacy aliases (so existing class refs don't break during migration) */
+  --coral: var(--kiki-terracotta);
+  --turquoise: var(--kiki-teal);
+  --sunset-orange: var(--kiki-terracotta);
+  --golden: var(--kiki-yellow);
+  --ocean-deep: var(--kiki-brown);
+  --navy: var(--kiki-ink);
+  --sand: var(--kiki-cream);
+  --cream: var(--kiki-blush);
+
+  /* Type stacks — per brand guidelines page 8 */
+  --font-display: 'Roc Grotesk Wide', 'Bowlby One', 'Archivo Black', 'Inter', system-ui, sans-serif;  /* headlines, logo */
+  --font-body:    'Roc Grotesk', 'Archivo', 'Inter', system-ui, sans-serif;                            /* body, titles */
+  --font-serif:   'Awesome Serif', 'DM Serif Display', 'Playfair Display', Georgia, serif;             /* subheaders, italic */
+  --font-script:  'Scribo Brush Pro', 'Caveat Brush', 'Homemade Apple', cursive;                       /* accent */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  html { font-size: var(--font-size); scroll-behavior: smooth; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-black);
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  h1 { font-size: clamp(3rem, 8vw, 7.5rem); text-transform: uppercase; }
+  h2 { font-size: clamp(2.25rem, 5vw, 4.5rem); text-transform: uppercase; }
+  h3 { font-size: 1.5rem; font-weight: var(--font-weight-bold); }
+  h4 { font-size: 1.125rem; font-weight: var(--font-weight-medium); }
+
+  label, button { font-weight: var(--font-weight-medium); }
+}
+
+/* Reusable brand utilities */
+@layer components {
+  .kiki-eyebrow {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+  }
+  .kiki-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .kiki-script {
+    font-family: var(--font-script);
+    font-weight: 400;
+  }
+  .kiki-container { max-width: 88rem; margin-inline: auto; padding-inline: 1.5rem; }
+
+  .kiki-grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .kiki-grain::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .kiki-marquee {
+    display: flex;
+    gap: 3rem;
+    animation: kiki-marquee 40s linear infinite;
+    white-space: nowrap;
+    will-change: transform;
+  }
+}
+
+@keyframes kiki-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes kiki-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-14px) rotate(3deg); }
+}
+@keyframes kiki-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.kiki-float { animation: kiki-float 6s ease-in-out infinite; }
+.kiki-spin-slow { animation: kiki-spin-slow 30s linear infinite; }
