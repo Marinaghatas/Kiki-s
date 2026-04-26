@@ -66,6 +66,7 @@ const IMG = {
 
 export default function App() {
   const heroRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const { scrollYProgress: heroProg } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -73,72 +74,104 @@ export default function App() {
   const heroY = useTransform(heroProg, [0, 1], [0, 120]);
   const heroOpacity = useTransform(heroProg, [0, 1], [1, 0]);
 
+  // Trim hero video to 0:46 and loop smoothly. Native <video loop> only
+  // restarts at duration end, so we manually wrap when the trim point is hit.
+  const VIDEO_END = 46;
+  const handleVideoTimeUpdate = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.currentTime >= VIDEO_END) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }
+  };
+
   return (
     <div className="bg-[var(--kiki-cream)] text-[var(--kiki-ink)] min-h-screen">
       <Navbar />
 
       {/* ============================================================
-          HERO — editorial, on-brand (blush + terracotta + huge wordmark)
+          HERO — editorial, on-brand (video bg + huge wordmark)
          ============================================================ */}
       <section
         id="home"
         ref={heroRef}
-        className="relative overflow-hidden bg-[var(--kiki-blush)] kiki-grain"
+        className="relative overflow-hidden bg-[var(--kiki-ink)] kiki-grain min-h-[100svh]"
       >
+        {/* Background video — autoplay/muted/looped (trimmed to 0:46) */}
+        <video
+          ref={videoRef}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          src="https://kikisexperience.com/assets/img/byGanz%20KIKI%20s%20Summer%20Experience%20(1080p).mp4#t=0,46"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onTimeUpdate={handleVideoTimeUpdate}
+          poster="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1920&q=80"
+          aria-hidden="true"
+        />
+
+        {/* Dark gradient overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/70 pointer-events-none" />
+        {/* Brand-tinted multiply layer for warmth */}
+        <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/15 mix-blend-multiply pointer-events-none" />
+
         <motion.div
           initial={{ opacity: 0, scale: 0.8, rotate: -30 }}
-          animate={{ opacity: 0.4, scale: 1, rotate: 0 }}
+          animate={{ opacity: 0.25, scale: 1, rotate: 0 }}
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute -top-24 -right-24 kiki-spin-slow"
+          className="absolute -top-24 -right-24 kiki-spin-slow pointer-events-none"
         >
-          <Sunburst size={420} color="var(--kiki-terracotta)" />
+          <Sunburst size={420} color="var(--kiki-yellow)" />
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 0.6, y: 0 }}
+          animate={{ opacity: 0.4, y: 0 }}
           transition={{ duration: 1.2, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute bottom-10 left-6 md:left-16 kiki-float"
+          className="absolute bottom-10 left-6 md:left-16 kiki-float pointer-events-none hidden sm:block"
         >
-          <PalmFan size={240} color="var(--kiki-terracotta)" />
+          <PalmFan size={240} color="var(--kiki-cream)" />
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 0.4, scale: 1 }}
+          animate={{ opacity: 0.3, scale: 1 }}
           transition={{ duration: 1.4, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-1/3 right-6 md:right-20 hidden md:block kiki-float"
+          className="absolute top-1/3 right-6 md:right-20 hidden md:block kiki-float pointer-events-none"
         >
-          <Mandala size={180} color="var(--kiki-terracotta)" />
+          <Mandala size={180} color="var(--kiki-cream)" />
         </motion.div>
 
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="kiki-container relative pt-12 md:pt-20 pb-28 md:pb-40"
+          className="kiki-container relative text-[var(--kiki-cream)] pt-12 md:pt-16 pb-24 md:pb-32 min-h-[100svh] flex flex-col"
         >
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="flex items-center justify-between mb-12"
+            className="flex items-center justify-between mb-10 md:mb-12"
           >
-            <span className="kiki-eyebrow opacity-70">Welcome To</span>
-            <span className="kiki-eyebrow opacity-70">
+            <span className="kiki-eyebrow opacity-80">Welcome To</span>
+            <span className="kiki-eyebrow opacity-80">
               10 Summers · Est. 2016
             </span>
           </motion.div>
 
-          <div className="flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center my-auto">
             <AnimatedLogo
               className="w-full max-w-[980px] h-auto text-[var(--kiki-cream)]"
-              scriptColor="var(--kiki-terracotta)"
+              scriptColor="var(--kiki-yellow)"
             />
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
-              className="kiki-serif-italic text-2xl md:text-4xl mt-10 max-w-3xl"
+              className="kiki-serif-italic text-2xl md:text-4xl mt-8 md:mt-10 max-w-3xl text-[var(--kiki-cream)]"
             >
               A place where the day unfolds effortlessly and every moment flows
               into the next.
@@ -146,9 +179,9 @@ export default function App() {
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 0.75, y: 0 }}
+              animate={{ opacity: 0.85, y: 0 }}
               transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl text-sm md:text-base"
+              className="mt-6 max-w-xl text-sm md:text-base text-[var(--kiki-cream)]"
             >
               From sun-soaked mornings on the beach to long afternoons around
               the table, and into nights filled with music and energy — KIKI'S
@@ -162,26 +195,26 @@ export default function App() {
               transition={{ duration: 1, delay: 2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-10 flex flex-col sm:flex-row gap-4"
             >
-              <Button variant="ink" href="#events">
+              <Button variant="primary" href="#events">
                 Explore Season
               </Button>
-              <Button variant="secondary" href="#members">
+              <Button variant="ghost" href="#members">
                 Join Members Club
               </Button>
             </motion.div>
-
-            <motion.a
-              href="#events"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ duration: 1, delay: 2.3 }}
-              whileHover={{ opacity: 1, y: 2 }}
-              className="mt-20 inline-flex flex-col items-center gap-2 kiki-eyebrow"
-            >
-              See More
-              <ArrowDown size={14} className="animate-bounce" />
-            </motion.a>
           </div>
+
+          <motion.a
+            href="#events"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.7 }}
+            transition={{ duration: 1, delay: 2.3 }}
+            whileHover={{ opacity: 1, y: 2 }}
+            className="mt-10 inline-flex flex-col items-center gap-2 kiki-eyebrow self-center text-[var(--kiki-cream)]"
+          >
+            See More
+            <ArrowDown size={14} className="animate-bounce" />
+          </motion.a>
         </motion.div>
       </section>
 
