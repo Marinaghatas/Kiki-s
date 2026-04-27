@@ -96,9 +96,11 @@ export default function App() {
       <section
         id="home"
         ref={heroRef}
-        className="relative overflow-hidden bg-[var(--kiki-ink)] kiki-grain min-h-[100svh]"
+        className="relative overflow-hidden kiki-grain min-h-[100svh]"
       >
-        {/* Background video — autoplay/muted/looped (trimmed to 0:46) */}
+        {/* Background video — autoplay/muted/looped (trimmed to 0:46).
+            No poster or section background: the video paints itself once
+            the first frame is decoded; nothing else is shown beforehand. */}
         <video
           ref={videoRef}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -109,7 +111,6 @@ export default function App() {
           playsInline
           preload="auto"
           onTimeUpdate={handleVideoTimeUpdate}
-          poster="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1920&q=80"
           aria-hidden="true"
         />
 
@@ -646,43 +647,6 @@ export default function App() {
               </HoverLift>
             </StaggerItem>
           </Stagger>
-        </div>
-      </section>
-
-      {/* ============================================================
-          FINAL CTA
-         ============================================================ */}
-      <section
-        id="book"
-        className="relative py-28 md:py-36 px-6 bg-[var(--kiki-yellow)] text-[var(--kiki-ink)] overflow-hidden"
-      >
-        <PalmFan
-          size={260}
-          color="var(--kiki-terracotta)"
-          className="absolute left-8 bottom-0 opacity-70 kiki-float"
-        />
-        <Mandala
-          size={260}
-          color="var(--kiki-terracotta)"
-          className="absolute right-8 top-10 opacity-70 kiki-spin-slow"
-        />
-        <div className="kiki-container relative text-center max-w-3xl">
-          <Reveal>
-            <p className="kiki-eyebrow opacity-70">Book Your Summer</p>
-          </Reveal>
-          <Reveal delay={0.1} as="h2" className="mt-4">
-            <TextMask text="Ready To Feel It?" />
-          </Reveal>
-          <Reveal delay={0.3}>
-            <p className="kiki-serif-italic text-2xl md:text-3xl mt-6 opacity-80">
-              Reserve your seat at the table — the summer's about to begin.
-            </p>
-          </Reveal>
-          <Reveal delay={0.4}>
-            <div className="mt-10">
-              <Button variant="ink">Reserve Now</Button>
-            </div>
-          </Reveal>
         </div>
       </section>
 

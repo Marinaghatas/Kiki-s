@@ -155,9 +155,9 @@ export function Navbar() {
         >
           <div className="kiki-container">
             <div className="flex items-center justify-between h-16 md:h-20">
-              <a href="#home" className="flex items-center" aria-label="KIKI'S home">
+              <Link to="/" className="flex items-center" aria-label="KIKI'S home">
                 <Logo className="h-7 md:h-9 w-auto text-[var(--kiki-terracotta)]" />
-              </a>
+              </Link>
 
               <div className="hidden md:flex items-center gap-9">
                 {/* Home dropdown */}
@@ -169,9 +169,9 @@ export function Navbar() {
                   onFocus={openHomeMenu}
                   onBlur={scheduleCloseHomeMenu}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setHomeOpen((v) => !v)}
+                  <Link
+                    to="/"
+                    onClick={() => setHomeOpen(false)}
                     aria-expanded={homeOpen}
                     aria-haspopup="menu"
                     className="group relative kiki-eyebrow inline-flex items-center gap-1.5 text-[var(--kiki-ink)]/80 hover:text-[var(--kiki-terracotta)] transition-colors"
@@ -184,7 +184,7 @@ export function Navbar() {
                       }`}
                     />
                     <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[var(--kiki-terracotta)] transition-[width] duration-300 group-hover:w-full" />
-                  </button>
+                  </Link>
 
                   <div
                     role="menu"
@@ -262,7 +262,13 @@ export function Navbar() {
                 {/* Mobile: Home group */}
                 <details className="group">
                   <summary className="flex items-center justify-between py-2 kiki-eyebrow text-[var(--kiki-ink)]/80 cursor-pointer list-none">
-                    <span>Home</span>
+                    <Link
+                      to="/"
+                      onClick={() => setOpen(false)}
+                      className="flex-1"
+                    >
+                      Home
+                    </Link>
                     <ChevronDown
                       size={16}
                       className="transition-transform group-open:rotate-180"
