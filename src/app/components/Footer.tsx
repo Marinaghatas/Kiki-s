@@ -12,13 +12,13 @@ export function Footer() {
       />
 
       <div className="kiki-container pt-20 pb-10 relative">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16 text-center md:text-left">
           <div className="col-span-2">
             <p className="kiki-eyebrow opacity-70">Summer 2026 · North Coast</p>
-            <p className="kiki-serif-italic text-3xl md:text-4xl mt-4 max-w-md">
+            <p className="kiki-serif-italic text-3xl md:text-4xl mt-4 max-w-md mx-auto md:mx-0">
               A rhythm, a feeling, a shared experience.
             </p>
-            <div className="flex gap-3 mt-8">
+            <div className="flex gap-3 mt-8 justify-center md:justify-start">
               {[Instagram, Facebook].map((Icon, i) => (
                 <a
                   key={i}
@@ -50,13 +50,13 @@ export function Footer() {
           <div>
             <h4 className="kiki-eyebrow opacity-70 mb-4">Contact</h4>
             <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2 justify-center md:justify-start">
                 <Mail size={14} /> hello@kikis.beach
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2 justify-center md:justify-start">
                 <Phone size={14} /> +20 100 000 0000
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2 justify-center md:justify-start">
                 <MapPin size={14} /> North Coast, Egypt
               </li>
             </ul>
@@ -68,7 +68,8 @@ export function Footer() {
           <Logo
             variant="beach"
             className="w-full max-w-[92%] h-auto text-[var(--kiki-cream)]"
-            scriptColor="var(--kiki-terracotta)"
+            color="#ffffff"
+            scriptColor="var(--kiki-yellow)"
           />
         </div>
 

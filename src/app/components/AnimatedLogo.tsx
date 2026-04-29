@@ -6,34 +6,29 @@ interface Props {
   scriptColor?: string;
 }
 
-/**
- * Hero-only animated wordmark. Each letter mask-reveals upward in sequence,
- * then "Beach" draws in with a fade+slide. Same geometry as Logo.tsx so it
- * reads identically on the page.
- */
 const H = 300;
-const STEM = 74;
-const K_W = 200;
+const STEM = 78;
+const K_W = 230;
 const I_W = STEM;
-const GAP = 6;
-const S_W = 180;
-const APO_W = 46;
-const APO_H = H * 0.3;
+const GAP = 4;
+const S_W = 210;
+const APO_W = 52;
+const APO_H = H * 0.32;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function K({ x }: { x: number }) {
   const stemR = x + STEM;
   const right = x + K_W;
   const mid = H / 2;
-  const armW = STEM * 1.05;
+  const arm = STEM * 1.0;
   return (
     <>
       <rect x={x} y={0} width={STEM} height={H} />
       <polygon
-        points={`${stemR - 2},${mid + armW * 0.35} ${stemR - 2},${mid - armW * 0.35} ${right - armW},0 ${right},0`}
+        points={`${stemR - 2},${mid + arm * 0.4} ${stemR - 2},${mid - arm * 0.4} ${right - arm},0 ${right},0`}
       />
       <polygon
-        points={`${stemR - 2},${mid - armW * 0.35} ${stemR - 2},${mid + armW * 0.35} ${right - armW},${H} ${right},${H}`}
+        points={`${stemR - 2},${mid - arm * 0.4} ${stemR - 2},${mid + arm * 0.4} ${right - arm},${H} ${right},${H}`}
       />
     </>
   );
@@ -43,31 +38,48 @@ function KMirror({ x }: { x: number }) {
   const left = x;
   const stemL = x + K_W - STEM;
   const mid = H / 2;
-  const armW = STEM * 1.05;
+  const arm = STEM * 1.0;
   return (
     <>
       <rect x={stemL} y={0} width={STEM} height={H} />
       <polygon
-        points={`${stemL + 2},${mid + armW * 0.35} ${stemL + 2},${mid - armW * 0.35} ${left + armW},0 ${left},0`}
+        points={`${stemL + 2},${mid + arm * 0.4} ${stemL + 2},${mid - arm * 0.4} ${left + arm},0 ${left},0`}
       />
       <polygon
-        points={`${stemL + 2},${mid - armW * 0.35} ${stemL + 2},${mid + armW * 0.35} ${left + armW},${H} ${left},${H}`}
+        points={`${stemL + 2},${mid - arm * 0.4} ${stemL + 2},${mid + arm * 0.4} ${left + arm},${H} ${left},${H}`}
       />
     </>
   );
 }
 
 function S({ x }: { x: number }) {
-  const barH = STEM;
-  const midY = H / 2 - barH / 2;
+  const r = STEM * 0.85;
+  const w = S_W;
+  const stem = STEM;
+  const half = H / 2;
   return (
-    <>
-      <rect x={x} y={0} width={S_W} height={barH} />
-      <rect x={x} y={0} width={STEM} height={H / 2 + barH / 2} />
-      <rect x={x} y={midY} width={S_W} height={barH} />
-      <rect x={x + S_W - STEM} y={H / 2 - barH / 2} width={STEM} height={H / 2 + barH / 2} />
-      <rect x={x} y={H - barH} width={S_W} height={barH} />
-    </>
+    <g>
+      <path
+        d={`M ${x} ${0}
+            H ${x + w - r}
+            Q ${x + w} ${0} ${x + w} ${r}
+            V ${stem}
+            H ${x}
+            Z`}
+      />
+      <rect x={x} y={0} width={stem} height={half + stem * 0.5} />
+      <rect x={x} y={half - stem * 0.5} width={w} height={stem} />
+      <rect x={x + w - stem} y={half - stem * 0.5} width={stem} height={half + stem * 0.5} />
+      <path
+        d={`M ${x + r} ${H - stem}
+            H ${x + w}
+            V ${H}
+            H ${x + r}
+            Q ${x} ${H} ${x} ${H - r}
+            V ${H - stem}
+            Z`}
+      />
+    </g>
   );
 }
 
@@ -82,8 +94,8 @@ export function AnimatedLogo({
   const xI1 = xK1 + K_W + GAP;
   const xK2 = xI1 + I_W + GAP;
   const xI2 = xK2 + K_W + GAP;
-  const xApo = xI2 + I_W + GAP * 1.5;
-  const xS = xApo + APO_W + GAP * 1.5;
+  const xApo = xI2 + I_W + GAP * 1.2;
+  const xS = xApo + APO_W + GAP * 1.2;
   const totalW = xS + S_W;
 
   const pad = 18;
@@ -94,14 +106,12 @@ export function AnimatedLogo({
   const beachX = pad + xK2 + K_W * 0.1;
   const beachY = pad + H + 110;
 
-  // Letter-reveal configuration. Each letter gets its own clipPath rect
-  // that wipes from bottom to top.
   const letters = [
     { id: "k1", x: xK1, w: K_W, el: <K x={xK1} /> },
     { id: "i1", x: xI1, w: I_W, el: <rect x={xI1} y={0} width={I_W} height={H} /> },
     { id: "k2", x: xK2, w: K_W, el: <KMirror x={xK2} /> },
     { id: "i2", x: xI2, w: I_W, el: <rect x={xI2} y={0} width={I_W} height={H} /> },
-    { id: "apo", x: xApo, w: APO_W, el: <rect x={xApo} y={0} width={APO_W} height={APO_H} rx="4" /> },
+    { id: "apo", x: xApo, w: APO_W, el: <rect x={xApo} y={0} width={APO_W} height={APO_H} rx="6" /> },
     { id: "s", x: xS, w: S_W, el: <S x={xS} /> },
   ];
 
@@ -113,6 +123,7 @@ export function AnimatedLogo({
       aria-label="KIKI'S Beach"
       className={className}
       preserveAspectRatio="xMidYMid meet"
+      style={{ fontFamily: "'Manrope', sans-serif" }}
     >
       <defs>
         {letters.map((l) => (
@@ -128,11 +139,7 @@ export function AnimatedLogo({
             <motion.g
               initial={reduce ? false : { y: H + 20 }}
               animate={{ y: 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 0.15 + i * 0.08,
-                ease: EASE,
-              }}
+              transition={{ duration: 0.9, delay: 0.15 + i * 0.08, ease: EASE }}
             >
               {l.el}
             </motion.g>

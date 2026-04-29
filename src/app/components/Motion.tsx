@@ -149,7 +149,7 @@ export function TextMask({
       {words.map((w, i) => (
         <span
           key={i}
-          style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}
+          style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.2em", lineHeight: 1.05 }}
         >
           <motion.span
             initial={reduce ? false : { y: "100%" }}
