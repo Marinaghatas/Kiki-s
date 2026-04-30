@@ -22,6 +22,7 @@ export function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
+  const [mobileHomeOpen, setMobileHomeOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
 
   const homeWrapRef = useRef<HTMLDivElement | null>(null);
@@ -55,10 +56,10 @@ export function Navbar() {
     });
   }, [location.pathname, location.hash]);
 
-  // Open immediately, close with a small grace delay so the user can move the
-  // cursor from the trigger button down to the dropdown panel without it
+  // Open immediately, close with a generous grace delay so the user can move
+  // the cursor from the trigger button down to the dropdown panel without it
   // snapping shut mid-traverse.
-  const HOME_CLOSE_DELAY = 220;
+  const HOME_CLOSE_DELAY = 320;
   const openHomeMenu = () => {
     if (homeCloseTimer.current) {
       window.clearTimeout(homeCloseTimer.current);
@@ -215,25 +216,29 @@ export function Navbar() {
 
                   <div
                     role="menu"
-                    className={`absolute top-full left-1/2 -translate-x-1/2 min-w-[200px] origin-top transition-all duration-300 ${
+                    className={`absolute top-full left-1/2 -translate-x-1/2 min-w-[240px] origin-top transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       homeOpen
-                        ? "opacity-100 translate-y-0 pointer-events-auto"
-                        : "opacity-0 -translate-y-2 pointer-events-none"
+                        ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+                        : "opacity-0 -translate-y-1 scale-[0.98] pointer-events-none"
                     }`}
                     onMouseEnter={openHomeMenu}
                     onMouseLeave={scheduleCloseHomeMenu}
                   >
                     {/* Invisible hover-bridge so the cursor doesn't leave the
-                        wrapper when traversing button → panel. */}
-                    <div aria-hidden className="h-3 w-full" />
-                    <div className="rounded-2xl bg-[var(--kiki-cream)] border border-[var(--border)] shadow-xl overflow-hidden py-2">
+                        wrapper when traversing button → panel. Wider than the
+                        panel so diagonal cursor paths still stay inside. */}
+                    <div
+                      aria-hidden
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 h-5 w-[260px]"
+                    />
+                    <div className="mt-2 rounded-2xl bg-[var(--kiki-cream)] border border-[var(--border)] shadow-2xl overflow-hidden py-2">
                       {homeMenu.map((m) => (
                         <Link
                           key={m.to}
                           to={m.to}
                           onClick={() => setHomeOpen(false)}
                           role="menuitem"
-                          className="block px-5 py-2.5 kiki-eyebrow text-[var(--kiki-ink)]/80 hover:bg-[var(--kiki-blush)] hover:text-[var(--kiki-terracotta)] transition-colors"
+                          className="block px-6 py-3 kiki-eyebrow text-[var(--kiki-ink)]/80 hover:bg-[var(--kiki-blush)] hover:text-[var(--kiki-terracotta)] hover:pl-7 transition-all duration-200"
                         >
                           {m.label}
                         </Link>
@@ -287,34 +292,53 @@ export function Navbar() {
           {open && (
             <div className="md:hidden border-t border-[var(--border)] bg-[var(--kiki-cream)]">
               <div className="kiki-container py-4 flex flex-col gap-2">
-                {/* Mobile: Home group */}
-                <details className="group">
-                  <summary className="flex items-center justify-between py-2 kiki-eyebrow text-[var(--kiki-ink)]/80 cursor-pointer list-none">
+                {/* Mobile: Home group — Link navigates, chevron button toggles. */}
+                <div>
+                  <div className="flex items-center justify-between">
                     <Link
                       to="/"
                       onClick={() => setOpen(false)}
-                      className="flex-1"
+                      className="flex-1 py-2 kiki-eyebrow text-[var(--kiki-ink)]/80"
                     >
                       Home
                     </Link>
-                    <ChevronDown
-                      size={16}
-                      className="transition-transform group-open:rotate-180"
-                    />
-                  </summary>
-                  <div className="pl-4 mt-1 mb-1 flex flex-col gap-1 border-l border-[var(--border)]">
-                    {homeMenu.map((m) => (
-                      <Link
-                        key={m.to}
-                        to={m.to}
-                        onClick={() => setOpen(false)}
-                        className="kiki-eyebrow py-2 text-[var(--kiki-ink)]/75"
-                      >
-                        {m.label}
-                      </Link>
-                    ))}
+                    <button
+                      type="button"
+                      aria-label={mobileHomeOpen ? "Collapse Home menu" : "Expand Home menu"}
+                      aria-expanded={mobileHomeOpen}
+                      onClick={() => setMobileHomeOpen((v) => !v)}
+                      className="p-2 -mr-2 text-[var(--kiki-ink)]/80"
+                    >
+                      <ChevronDown
+                        size={18}
+                        className={`transition-transform duration-300 ${
+                          mobileHomeOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
                   </div>
-                </details>
+                  <div
+                    className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
+                      mobileHomeOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+                    }`}
+                  >
+                    <div className="pl-4 mt-1 mb-1 flex flex-col gap-1 border-l border-[var(--border)]">
+                      {homeMenu.map((m) => (
+                        <Link
+                          key={m.to}
+                          to={m.to}
+                          onClick={() => {
+                            setOpen(false);
+                            setMobileHomeOpen(false);
+                          }}
+                          className="kiki-eyebrow py-2 text-[var(--kiki-ink)]/75"
+                        >
+                          {m.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
                 {links.map((l) => (
                   <button
