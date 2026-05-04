@@ -1,40 +1,47 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Logo } from "./Logo";
 import { HouseRulesModal } from "./HouseRulesModal";
 
-// Items in the Home dropdown — each redirects to its own route.
-const homeMenu = [
-  { to: "/events", label: "Events" },
-  { to: "/kikis-white", label: "Kiki's White" },
-  { to: "/login", label: "Login" },
+/** A single nav entry. Discriminated by the kind of action it performs:
+ *  - `to`       : react-router route
+ *  - `section`  : smooth-scroll to a section id on the landing page
+ *  - `action`   : custom callback (modals, etc.)
+ *  - `cta`      : highlighted call-to-action — rendered as a pill button   */
+type NavItem =
+  | { kind: "to"; to: string; label: string }
+  | { kind: "section"; section: string; label: string }
+  | { kind: "action"; action: "rules"; label: string }
+  | { kind: "cta"; href: string; label: string };
+
+// Primary entries — always visible inline as direct buttons in the navbar.
+const primaryItems: NavItem[] = [
+  { kind: "to", to: "/events", label: "Events" },
+  { kind: "section", section: "members", label: "Membership" },
+  { kind: "action", action: "rules", label: "House Rules" },
 ];
 
-// Landing-page section anchors. `id` matches the section's id on the page.
-const links = [
-  { id: "members", label: "Membership" },
-  { id: "gallery", label: "Gallery" },
+// Secondary entries — tucked behind the hamburger on the right.
+const secondaryItems: NavItem[] = [
+  { kind: "section", section: "gallery", label: "Gallery" },
+  { kind: "to", to: "/kikis-white", label: "Kiki's White" },
+  { kind: "to", to: "/login", label: "Login" },
 ];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [homeOpen, setHomeOpen] = useState(false);
-  const [mobileHomeOpen, setMobileHomeOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
-
-  const homeWrapRef = useRef<HTMLDivElement | null>(null);
-  const homeCloseTimer = useRef<number | null>(null);
 
   const navigate = useNavigate();
   const location = useLocation();
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  /** Smooth-scroll to a section id. If we're not on the landing page,
-   *  navigate there first and let the in-page effect below handle the scroll. */
+  /** Smooth-scroll to a section id; navigate to "/" first if not there. */
   const scrollToSection = (id: string) => {
-    setOpen(false); // close mobile menu if open
     if (location.pathname !== "/") {
       navigate(`/#${id}`);
       return;
@@ -43,37 +50,16 @@ export function Navbar() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // When we land on `/` with a hash (e.g. arriving from another route), scroll
-  // smoothly to that section once the DOM is mounted.
+  // When we land on `/` with a hash from another route, scroll once mounted.
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
     const id = location.hash.slice(1);
     const el = document.getElementById(id);
     if (!el) return;
-    // Defer one frame so layout is ready before scrolling.
     requestAnimationFrame(() => {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, [location.pathname, location.hash]);
-
-  // Open immediately, close with a generous grace delay so the user can move
-  // the cursor from the trigger button down to the dropdown panel without it
-  // snapping shut mid-traverse.
-  const HOME_CLOSE_DELAY = 320;
-  const openHomeMenu = () => {
-    if (homeCloseTimer.current) {
-      window.clearTimeout(homeCloseTimer.current);
-      homeCloseTimer.current = null;
-    }
-    setHomeOpen(true);
-  };
-  const scheduleCloseHomeMenu = () => {
-    if (homeCloseTimer.current) window.clearTimeout(homeCloseTimer.current);
-    homeCloseTimer.current = window.setTimeout(() => {
-      setHomeOpen(false);
-      homeCloseTimer.current = null;
-    }, HOME_CLOSE_DELAY);
-  };
 
   // refs avoid stale closures inside the rAF scroll handler
   const lastY = useRef(0);
@@ -94,11 +80,10 @@ export function Navbar() {
         if (y < TOP_LOCK) {
           setHidden(false);
         } else if (diff > 0) {
-          setHidden(true); // scrolling down → hide
-          if (open) setOpen(false); // close mobile menu when hiding
-          setHomeOpen(false);
+          setHidden(true);
+          if (open) setOpen(false);
         } else {
-          setHidden(false); // scrolling up → show
+          setHidden(false);
         }
         lastY.current = y;
       }
@@ -118,27 +103,141 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [open]);
 
-  // Click-outside to close the Home dropdown
+  // Close on Escape, and on click outside the panel/trigger.
   useEffect(() => {
-    if (!homeOpen) return;
-    const onClick = (e: MouseEvent) => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      const t = e.target as Node;
       if (
-        homeWrapRef.current &&
-        !homeWrapRef.current.contains(e.target as Node)
+        panelRef.current &&
+        !panelRef.current.contains(t) &&
+        triggerRef.current &&
+        !triggerRef.current.contains(t)
       ) {
-        setHomeOpen(false);
+        setOpen(false);
       }
     };
-    window.addEventListener("mousedown", onClick);
-    return () => window.removeEventListener("mousedown", onClick);
-  }, [homeOpen]);
-
-  // Clear any pending close timer if the component unmounts.
-  useEffect(() => {
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onMouseDown);
     return () => {
-      if (homeCloseTimer.current) window.clearTimeout(homeCloseTimer.current);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onMouseDown);
     };
-  }, []);
+  }, [open]);
+
+  const close = () => setOpen(false);
+
+  /** Inline navbar button — used for primary direct-visible links. */
+  const renderInline = (item: NavItem) => {
+    const baseClass =
+      "group relative kiki-eyebrow text-[var(--kiki-ink)]/80 hover:text-[var(--kiki-terracotta)] transition-colors whitespace-nowrap";
+    const underline = (
+      <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[var(--kiki-terracotta)] transition-[width] duration-300 group-hover:w-full" />
+    );
+    if (item.kind === "to") {
+      return (
+        <Link key={item.label} to={item.to} className={baseClass}>
+          {item.label}
+          {underline}
+        </Link>
+      );
+    }
+    if (item.kind === "section") {
+      return (
+        <button
+          key={item.label}
+          type="button"
+          onClick={() => scrollToSection(item.section)}
+          className={baseClass}
+        >
+          {item.label}
+          {underline}
+        </button>
+      );
+    }
+    if (item.kind === "action") {
+      return (
+        <button
+          key={item.label}
+          type="button"
+          onClick={() => setRulesOpen(true)}
+          className={baseClass}
+        >
+          {item.label}
+          {underline}
+        </button>
+      );
+    }
+    return null;
+  };
+
+  /** Dropdown panel item — used for secondary/hamburger links. */
+  const renderPanel = (item: NavItem) => {
+    if (item.kind === "cta") {
+      return (
+        <a
+          key={item.label}
+          href={item.href}
+          onClick={close}
+          className="group relative inline-flex items-center justify-center gap-2 bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] px-6 py-3 rounded-full overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
+        >
+          <span className="absolute inset-0 -translate-x-full bg-[var(--kiki-ink)] transition-transform duration-400 ease-out group-hover:translate-x-0" />
+          <span className="kiki-eyebrow relative z-10">{item.label}</span>
+          <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--kiki-yellow)] group-hover:scale-150 transition-transform" />
+        </a>
+      );
+    }
+
+    const linkClass =
+      "block w-full text-left px-6 py-3 kiki-eyebrow text-[var(--kiki-ink)]/80 hover:bg-[var(--kiki-blush)] hover:text-[var(--kiki-terracotta)] hover:pl-7 transition-all duration-200";
+
+    if (item.kind === "to") {
+      return (
+        <Link
+          key={item.label}
+          to={item.to}
+          onClick={close}
+          role="menuitem"
+          className={linkClass}
+        >
+          {item.label}
+        </Link>
+      );
+    }
+    if (item.kind === "section") {
+      return (
+        <button
+          key={item.label}
+          type="button"
+          role="menuitem"
+          onClick={() => {
+            close();
+            scrollToSection(item.section);
+          }}
+          className={linkClass}
+        >
+          {item.label}
+        </button>
+      );
+    }
+    return (
+      <button
+        key={item.label}
+        type="button"
+        role="menuitem"
+        onClick={() => {
+          close();
+          setRulesOpen(true);
+        }}
+        className={linkClass}
+      >
+        {item.label}
+      </button>
+    );
+  };
 
   return (
     <>
@@ -182,202 +281,107 @@ export function Navbar() {
           }`}
         >
           <div className="kiki-container">
-            <div className="flex items-center justify-between h-16 md:h-20">
-              <Link to="/" className="flex items-center" aria-label="KIKI'S home">
+            <div className="flex items-center justify-between gap-3 sm:gap-6 h-16 md:h-20">
+              {/* Logo — left. Forces a full document load so the user lands
+                  at the very top of `/` regardless of current route or scroll
+                  position. Plain <a> + explicit handler bypasses react-router
+                  client navigation; reload() handles the same-page case. */}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  close();
+                  if (window.location.pathname === "/") {
+                    window.location.reload();
+                  } else {
+                    window.location.href = "/";
+                  }
+                }}
+                className="flex items-center shrink-0"
+                aria-label="KIKI'S home"
+              >
                 <Logo className="h-7 md:h-9 w-auto text-[var(--kiki-terracotta)]" />
-              </Link>
+              </a>
 
-              <div className="hidden md:flex items-center gap-9">
-                {/* Home dropdown */}
-                <div
-                  ref={homeWrapRef}
-                  className="relative"
-                  onMouseEnter={openHomeMenu}
-                  onMouseLeave={scheduleCloseHomeMenu}
-                  onFocus={openHomeMenu}
-                  onBlur={scheduleCloseHomeMenu}
-                >
-                  <Link
-                    to="/"
-                    onClick={() => setHomeOpen(false)}
-                    aria-expanded={homeOpen}
-                    aria-haspopup="menu"
-                    className="group relative kiki-eyebrow inline-flex items-center gap-1.5 text-[var(--kiki-ink)]/80 hover:text-[var(--kiki-terracotta)] transition-colors"
-                  >
-                    Home
-                    <ChevronDown
-                      size={14}
-                      className={`transition-transform duration-300 ${
-                        homeOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                    <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[var(--kiki-terracotta)] transition-[width] duration-300 group-hover:w-full" />
-                  </Link>
-
-                  <div
-                    role="menu"
-                    className={`absolute top-full left-1/2 -translate-x-1/2 min-w-[240px] origin-top transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      homeOpen
-                        ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-                        : "opacity-0 -translate-y-1 scale-[0.98] pointer-events-none"
-                    }`}
-                    onMouseEnter={openHomeMenu}
-                    onMouseLeave={scheduleCloseHomeMenu}
-                  >
-                    {/* Invisible hover-bridge so the cursor doesn't leave the
-                        wrapper when traversing button → panel. Wider than the
-                        panel so diagonal cursor paths still stay inside. */}
-                    <div
-                      aria-hidden
-                      className="absolute -top-3 left-1/2 -translate-x-1/2 h-5 w-[260px]"
-                    />
-                    <div className="mt-2 rounded-2xl bg-[var(--kiki-cream)] border border-[var(--border)] shadow-2xl overflow-hidden py-2">
-                      {homeMenu.map((m) => (
-                        <Link
-                          key={m.to}
-                          to={m.to}
-                          onClick={() => setHomeOpen(false)}
-                          role="menuitem"
-                          className="block px-6 py-3 kiki-eyebrow text-[var(--kiki-ink)]/80 hover:bg-[var(--kiki-blush)] hover:text-[var(--kiki-terracotta)] hover:pl-7 transition-all duration-200"
-                        >
-                          {m.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
+              {/* Right cluster — primary inline links + hamburger */}
+              <div className="flex items-center gap-4 sm:gap-7">
+                {/* Primary direct-visible buttons. Hidden on very small phones
+                    to avoid crowding; shown from `sm` (640px) up. They appear
+                    inside the hamburger panel as a fallback below `sm`. */}
+                <div className="hidden sm:flex items-center gap-5 md:gap-7">
+                  {primaryItems.map(renderInline)}
                 </div>
 
-                {links.map((l) => (
-                  <button
-                    key={l.id}
-                    type="button"
-                    onClick={() => scrollToSection(l.id)}
-                    className="group relative kiki-eyebrow text-[var(--kiki-ink)]/80 hover:text-[var(--kiki-terracotta)] transition-colors"
-                  >
-                    {l.label}
-                    <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[var(--kiki-terracotta)] transition-[width] duration-300 group-hover:w-full" />
-                  </button>
-                ))}
-
-                {/* House Rules — opens modal */}
+                {/* Hamburger trigger — right edge, all breakpoints */}
                 <button
+                  ref={triggerRef}
                   type="button"
-                  onClick={() => setRulesOpen(true)}
-                  className="group relative kiki-eyebrow text-[var(--kiki-ink)]/80 hover:text-[var(--kiki-terracotta)] transition-colors"
+                  aria-label={open ? "Close menu" : "Open menu"}
+                  aria-expanded={open}
+                  aria-haspopup="menu"
+                  aria-controls="primary-navigation"
+                  onClick={() => setOpen((v) => !v)}
+                  className="relative p-2 text-[var(--kiki-ink)] hover:text-[var(--kiki-terracotta)] transition-colors"
                 >
-                  House Rules
-                  <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[var(--kiki-terracotta)] transition-[width] duration-300 group-hover:w-full" />
+                  <span className="relative inline-block w-[22px] h-[22px]">
+                    <Menu
+                      size={22}
+                      className={`absolute inset-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        open
+                          ? "opacity-0 rotate-90 scale-75"
+                          : "opacity-100 rotate-0 scale-100"
+                      }`}
+                    />
+                    <X
+                      size={22}
+                      className={`absolute inset-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        open
+                          ? "opacity-100 rotate-0 scale-100"
+                          : "opacity-0 -rotate-90 scale-75"
+                      }`}
+                    />
+                  </span>
                 </button>
-
-                <a
-                  href="#book"
-                  className="group relative inline-flex items-center gap-2 bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] px-5 py-2.5 rounded-full overflow-hidden transition-transform duration-300 hover:scale-[1.03]"
-                >
-                  <span className="absolute inset-0 -translate-x-full bg-[var(--kiki-ink)] transition-transform duration-400 ease-out group-hover:translate-x-0" />
-                  <span className="kiki-eyebrow relative z-10">Book Now</span>
-                  <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--kiki-yellow)] group-hover:scale-150 transition-transform" />
-                </a>
               </div>
-
-              <button
-                className="md:hidden p-2 text-[var(--kiki-ink)]"
-                onClick={() => setOpen((v) => !v)}
-                aria-label="Toggle menu"
-              >
-                {open ? <X size={22} /> : <Menu size={22} />}
-              </button>
             </div>
           </div>
 
-          {open && (
-            <div className="md:hidden border-t border-[var(--border)] bg-[var(--kiki-cream)]">
-              <div className="kiki-container py-4 flex flex-col gap-2">
-                {/* Mobile: Home group — Link navigates, chevron button toggles. */}
-                <div>
-                  <div className="flex items-center justify-between">
-                    <Link
-                      to="/"
-                      onClick={() => setOpen(false)}
-                      className="flex-1 py-2 kiki-eyebrow text-[var(--kiki-ink)]/80"
-                    >
-                      Home
-                    </Link>
-                    <button
-                      type="button"
-                      aria-label={mobileHomeOpen ? "Collapse Home menu" : "Expand Home menu"}
-                      aria-expanded={mobileHomeOpen}
-                      onClick={() => setMobileHomeOpen((v) => !v)}
-                      className="p-2 -mr-2 text-[var(--kiki-ink)]/80"
-                    >
-                      <ChevronDown
-                        size={18}
-                        className={`transition-transform duration-300 ${
-                          mobileHomeOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+          {/* Dropdown panel — secondary links. Below `sm`, primary items are
+              prepended so they remain reachable on tiny viewports. */}
+          <div
+            id="primary-navigation"
+            ref={panelRef}
+            role="menu"
+            aria-hidden={!open}
+            className={`absolute left-0 right-0 origin-top transition-all ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              open
+                ? "opacity-100 translate-y-0 scale-100 pointer-events-auto duration-300"
+                : "opacity-0 -translate-y-2 scale-[0.98] pointer-events-none duration-200"
+            }`}
+          >
+            <div className="kiki-container pt-2 pb-4 flex justify-end">
+              <div className="w-full sm:max-w-sm rounded-2xl bg-[var(--kiki-cream)] border border-[var(--border)] shadow-2xl overflow-hidden py-3">
+                <div
+                  className={`flex flex-col transition-[max-height,opacity] duration-300 ease-out overflow-hidden ${
+                    open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+                  }`}
+                >
+                  {/* Below `sm`, primary items live inside the panel as a
+                      fallback so they're never unreachable. */}
+                  <div className="sm:hidden">
+                    {primaryItems.map(renderPanel)}
+                    <div className="my-1 mx-6 h-px bg-[var(--border)]" />
                   </div>
-                  <div
-                    className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
-                      mobileHomeOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
-                    }`}
-                  >
-                    <div className="pl-4 mt-1 mb-1 flex flex-col gap-1 border-l border-[var(--border)]">
-                      {homeMenu.map((m) => (
-                        <Link
-                          key={m.to}
-                          to={m.to}
-                          onClick={() => {
-                            setOpen(false);
-                            setMobileHomeOpen(false);
-                          }}
-                          className="kiki-eyebrow py-2 text-[var(--kiki-ink)]/75"
-                        >
-                          {m.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
+
+                  {secondaryItems.map(renderPanel)}
                 </div>
-
-                {links.map((l) => (
-                  <button
-                    key={l.id}
-                    type="button"
-                    onClick={() => scrollToSection(l.id)}
-                    className="text-left kiki-eyebrow py-2 text-[var(--kiki-ink)]/80"
-                  >
-                    {l.label}
-                  </button>
-                ))}
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    setRulesOpen(true);
-                  }}
-                  className="text-left kiki-eyebrow py-2 text-[var(--kiki-ink)]/80"
-                >
-                  House Rules
-                </button>
-
-                <a
-                  href="#book"
-                  className="bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] text-center py-3 rounded-full kiki-eyebrow mt-2"
-                >
-                  Book Now
-                </a>
               </div>
             </div>
-          )}
+          </div>
         </nav>
       </header>
 
-      <HouseRulesModal
-        open={rulesOpen}
-        onClose={() => setRulesOpen(false)}
-      />
+      <HouseRulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
     </>
   );
 }

@@ -149,7 +149,6 @@ export function Logo({
       aria-label={title}
       className={className}
       preserveAspectRatio="xMidYMid meet"
-      style={{ fontFamily: "'Manrope', sans-serif" }}
     >
       <title>{title}</title>
       {/* The brand raster is used by default (terracotta-baked PNG). When a
@@ -166,7 +165,7 @@ export function Logo({
           preserveAspectRatio="xMidYMid meet"
         />
       ) : (
-        <g transform={`translate(${pad}, ${pad})`} fill={color}>
+        <g className="kiki-headline" transform={`translate(${pad}, ${pad})`} fill={color}>
           <K x={xK1} />
           <I x={xI1} />
           <KMirror x={xK2} />
@@ -181,15 +180,11 @@ export function Logo({
           x={beachX}
           y={beachY}
           fill={scriptColor}
-          style={{
-            fontFamily: "'Homemade Apple', 'Caveat Brush', var(--font-script)",
-            fontWeight: 400,
-            fontSize: "150px",
-            letterSpacing: "-0.02em",
-          }}
+          className="kiki-script"
+          style={{ fontSize: "150px", letterSpacing: "-0.02em" }}
           transform={`rotate(${beachRotate} ${beachX} ${beachY})`}
         >
-          Beach
+          beach
         </text>
       )}
     </svg>

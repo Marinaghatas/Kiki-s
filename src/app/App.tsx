@@ -168,7 +168,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
-              className="kiki-serif-italic text-2xl md:text-4xl mt-8 md:mt-10 max-w-3xl text-[var(--kiki-cream)]"
+              className="kiki-subheader text-2xl md:text-4xl mt-8 md:mt-10 max-w-3xl text-[var(--kiki-cream)]"
             >
               A place where the day unfolds effortlessly and every moment flows
               into the next.
@@ -192,8 +192,8 @@ export default function App() {
               transition={{ duration: 1, delay: 2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-10 flex flex-col sm:flex-row gap-4"
             >
-              <Button variant="primary" href="#members">
-                Explore Season
+              <Button variant="primary" href="#book">
+                Book Now
               </Button>
               <Button variant="ghost" href="#members">
                 Join Members Club
@@ -225,12 +225,7 @@ export default function App() {
               {Array.from({ length: 6 }).map((_, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-10 text-3xl md:text-5xl uppercase"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 900,
-                    letterSpacing: "-0.02em",
-                  }}
+                  className="kiki-headline inline-flex items-center gap-10 text-3xl md:text-5xl"
                 >
                   Summer 2026
                   <Sunburst size={36} color="var(--kiki-yellow)" />
@@ -273,12 +268,7 @@ export default function App() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative text-[12rem] md:text-[18rem] leading-[0.8] text-[var(--kiki-terracotta)]"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 900,
-                letterSpacing: "-0.06em",
-              }}
+              className="kiki-headline relative text-[12rem] md:text-[18rem] leading-[0.8] tracking-[-0.06em] text-[var(--kiki-terracotta)]"
             >
               10
             </motion.div>
@@ -290,7 +280,7 @@ export default function App() {
             <Reveal delay={0.2} as="h2" className="mt-4">
               <TextMask text="Ten Summers," />
               <br />
-              <span className="kiki-serif-italic normal-case text-[var(--kiki-terracotta)]">
+              <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                 <TextMask text="One Feeling." delay={0.3} />
               </span>
             </Reveal>
@@ -356,7 +346,7 @@ export default function App() {
           </Reveal>
           <Reveal delay={0.3}>
             <p
-              className="kiki-serif-italic text-5xl md:text-7xl text-[var(--kiki-yellow)] mt-2"
+              className="kiki-subheader text-5xl md:text-7xl text-[var(--kiki-yellow)] mt-2"
               style={{ lineHeight: 1 }}
             >
               Members Club
@@ -414,7 +404,7 @@ export default function App() {
             <Reveal delay={0.1} as="h2" className="mt-3">
               <TextMask text="Nights Made" />
               <br />
-              <span className="kiki-serif-italic normal-case text-[var(--kiki-yellow)]">
+              <span className="kiki-subheader normal-case text-[var(--kiki-yellow)]">
                 <TextMask text="For Dancing." delay={0.2} />
               </span>
             </Reveal>
@@ -500,7 +490,7 @@ export default function App() {
               <Reveal delay={0.1} as="h2" className="mt-3">
                 <TextMask text="Gallery of" />
                 <br />
-                <span className="kiki-serif-italic normal-case text-[var(--kiki-terracotta)]">
+                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                   <TextMask text="Good Vibes" delay={0.2} />
                 </span>
               </Reveal>
@@ -578,7 +568,7 @@ export default function App() {
               </p>
             </Reveal>
             <Reveal delay={0.1} as="h2" className="mt-3">
-              <span className="kiki-serif-italic normal-case text-[var(--kiki-terracotta)]">
+              <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                 <TextMask text="Loved" />
               </span>{" "}
               <TextMask text="By Regulars" delay={0.2} />
