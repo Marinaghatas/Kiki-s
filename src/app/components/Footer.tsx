@@ -7,7 +7,7 @@ export function Footer() {
       <Sunburst
         size={520}
         color="var(--kiki-terracotta)"
-        className="absolute -top-40 -right-40 opacity-20 kiki-spin-slow"
+        className="absolute top-40 -right-40 opacity-20 kiki-spin-slow"
       />
 
       <div className="kiki-container pt-20 pb-10 relative">

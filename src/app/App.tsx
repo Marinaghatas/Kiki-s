@@ -25,9 +25,9 @@ import {
   HoverLift,
   TextMask,
 } from "./components/Motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const IMG = {
   hero: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=80",
@@ -278,12 +278,6 @@ export default function App() {
         />
         <div className="kiki-container relative grid md:grid-cols-[auto_1fr] items-center gap-12 text-center md:text-left">
           <div className="relative mx-auto md:mx-0">
-            {/* Giant sunburst halo behind the "10" */}
-            <Sunburst
-              size={420}
-              color="var(--kiki-yellow)"
-              className="absolute inset-0 m-auto opacity-50 kiki-spin-slow pointer-events-none"
-            />
             <motion.div
               initial={{ opacity: 0, scale: 0.7 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -392,28 +386,11 @@ export default function App() {
           GALLERY — editorial masonry-ish grid
          ============================================================ */}
       <section id="gallery" className="relative py-24 md:py-32 px-6 bg-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28">
-        {/* Soft checker base — subtle and not competing with the photos */}
-        <div className="absolute inset-0">
-          <CheckerPattern bg="var(--kiki-cream)" color="var(--kiki-blush)" opacity={0.35} />
-        </div>
-        {/* Fish-scale band as a section divider on the top edge */}
-        <div className="absolute inset-x-0 top-0 h-24 pointer-events-none">
-          <FishScalePattern color="var(--kiki-soft-pink)" opacity={0.7} />
-        </div>
-        {/* Wavy-lines-with-dots accent on the bottom edge */}
-        <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none">
-          <WavyLinesDotsPattern bg="transparent" opacity={0.35} />
-        </div>
-        {/* Decorative graphic elements */}
+        {/* Sun on the right — the only decorative element kept */}
         <Sunburst
           size={180}
           color="var(--kiki-blush)"
           className="absolute top-16 right-8 opacity-70 kiki-spin-slow pointer-events-none"
-        />
-        <DiamondBurst
-          size={130}
-          color="var(--kiki-terracotta)"
-          className="absolute bottom-24 left-6 opacity-30 hidden md:block kiki-float pointer-events-none"
         />
         <div className="kiki-container relative">
           <div className="flex flex-col md:flex-row items-center md:items-end justify-center md:justify-between mb-12 text-center md:text-left gap-4">
@@ -436,35 +413,18 @@ export default function App() {
             </Reveal>
           </div>
 
-          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {[
-              { src: IMG.gallery1, span: "md:row-span-2 md:col-span-2 aspect-square md:aspect-auto" },
-              { src: IMG.gallery2, span: "aspect-square" },
-              { src: IMG.gallery3, span: "aspect-square" },
-              { src: IMG.gallery4, span: "aspect-square" },
-              { src: IMG.gallery5, span: "aspect-square" },
-              { src: IMG.gallery6, span: "md:col-span-2 aspect-square md:aspect-[2/1]" },
-              { src: IMG.gallery7, span: "aspect-square" },
-              { src: IMG.gallery8, span: "aspect-square" },
-            ].map((g, i) => (
-              <StaggerItem
-                key={i}
-                className={`relative rounded-2xl overflow-hidden group cursor-pointer ${g.span}`}
-              >
-                <motion.img
-                  src={g.src}
-                  alt={`Gallery ${i + 1}`}
-                  loading="lazy"
-                  decoding="async"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover"
-                  style={{ filter: "saturate(0.9) contrast(1.02)" }}
-                />
-                <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/0 group-hover:bg-[var(--kiki-terracotta)]/30 transition-colors" />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <GallerySlider
+            images={[
+              IMG.gallery1,
+              IMG.gallery2,
+              IMG.gallery3,
+              IMG.gallery4,
+              IMG.gallery5,
+              IMG.gallery6,
+              IMG.gallery7,
+              IMG.gallery8,
+            ]}
+          />
         </div>
       </section>
 
@@ -635,6 +595,108 @@ export default function App() {
       </section>
 
       <Footer />
+    </div>
+  );
+}
+
+function GallerySlider({ images }: { images: string[] }) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollToIndex = (i: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slide = track.children[i] as HTMLElement | undefined;
+    if (!slide) return;
+    track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: "smooth" });
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let closestDist = Infinity;
+    Array.from(track.children).forEach((child, i) => {
+      const el = child as HTMLElement;
+      const childCenter = el.offsetLeft - track.offsetLeft + el.clientWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closest = i;
+      }
+    });
+    setActiveIndex(closest);
+  };
+
+  const next = () => scrollToIndex(Math.min(activeIndex + 1, images.length - 1));
+  const prev = () => scrollToIndex(Math.max(activeIndex - 1, 0));
+
+  return (
+    <div className="relative">
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        className="flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-6 px-6 md:mx-0 md:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {images.map((src, i) => (
+          <motion.div
+            key={i}
+            className="relative shrink-0 snap-center rounded-2xl overflow-hidden group cursor-pointer w-[80%] sm:w-[60%] md:w-[55%] lg:w-[48%] aspect-[4/3]"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.05 }}
+          >
+            <motion.img
+              src={src}
+              alt={`Gallery ${i + 1}`}
+              loading="lazy"
+              decoding="async"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full h-full object-cover"
+              style={{ filter: "saturate(0.9) contrast(1.02)" }}
+            />
+            <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/0 group-hover:bg-[var(--kiki-terracotta)]/30 transition-colors" />
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => scrollToIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all ${
+                i === activeIndex
+                  ? "w-8 bg-[var(--kiki-terracotta)]"
+                  : "w-3 bg-[var(--kiki-ink)]/20 hover:bg-[var(--kiki-ink)]/40"
+              }`}
+            />
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={prev}
+            disabled={activeIndex === 0}
+            aria-label="Previous slide"
+            className="w-11 h-11 rounded-full border border-[var(--kiki-ink)]/20 flex items-center justify-center text-[var(--kiki-ink)] hover:bg-[var(--kiki-ink)] hover:text-[var(--kiki-cream)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--kiki-ink)]"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            onClick={next}
+            disabled={activeIndex === images.length - 1}
+            aria-label="Next slide"
+            className="w-11 h-11 rounded-full border border-[var(--kiki-ink)]/20 flex items-center justify-center text-[var(--kiki-ink)] hover:bg-[var(--kiki-ink)] hover:text-[var(--kiki-cream)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--kiki-ink)]"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
