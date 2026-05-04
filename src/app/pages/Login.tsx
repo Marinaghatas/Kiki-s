@@ -53,7 +53,7 @@ export function Login() {
             <Reveal delay={0.1} as="h1" className="mt-4 whitespace-nowrap pl-[0.1em]">
               <TextMask text="Welcome" />
               <br />
-              <span className="kiki-serif-italic normal-case text-[var(--kiki-terracotta)]">
+              <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                 <TextMask text="Back." delay={0.2} />
               </span>
             </Reveal>
@@ -82,23 +82,14 @@ export function Login() {
               className="relative w-full max-w-lg ml-auto rounded-[2rem] bg-[var(--kiki-cream)] border border-[var(--border)] shadow-xl p-8 sm:p-10"
             >
               <p className="kiki-eyebrow opacity-70">Sign In</p>
-              <h2
-                className="mt-3 text-3xl sm:text-4xl"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 900,
-                  letterSpacing: "-0.02em",
-                  textTransform: "uppercase",
-                  lineHeight: 1.02,
-                }}
-              >
+              <h2 className="mt-3 text-3xl sm:text-4xl">
                 Member
-                <span className="kiki-serif-italic normal-case text-[var(--kiki-terracotta)]">
+                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                   {" "}Login
                 </span>
               </h2>
 
-              <p className="mt-3 text-sm opacity-75">
+              <p className="kiki-body-thin mt-3 text-sm opacity-75">
                 New user?{" "}
                 <Link
                   to="/login#create"
@@ -185,12 +176,12 @@ export function Login() {
                         </svg>
                       )}
                     </span>
-                    <span className="text-sm">Remember me</span>
+                    <span className="kiki-body-thin text-sm">Remember me</span>
                   </label>
 
                   <a
                     href="#forgot"
-                    className="text-sm text-[var(--kiki-terracotta)] hover:underline underline-offset-4"
+                    className="kiki-body-thin text-sm text-[var(--kiki-terracotta)] hover:underline underline-offset-4"
                   >
                     Forgot password?
                   </a>
@@ -206,7 +197,7 @@ export function Login() {
                 </button>
               </form>
 
-              <p className="mt-8 text-xs text-center opacity-60 leading-relaxed">
+              <p className="kiki-body-thin mt-8 text-xs text-center opacity-60 leading-relaxed">
                 Protected by Tali and subject to the{" "}
                 <a href="#privacy" className="underline underline-offset-4 hover:text-[var(--kiki-terracotta)]">
                   Privacy Policy

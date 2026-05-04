@@ -15,7 +15,7 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16 text-center md:text-left">
           <div className="col-span-2">
             <p className="kiki-eyebrow opacity-70">Summer 2026 · North Coast</p>
-            <p className="kiki-serif-italic text-3xl md:text-4xl mt-4 max-w-md mx-auto md:mx-0">
+            <p className="kiki-subheader text-3xl md:text-4xl mt-4 max-w-md mx-auto md:mx-0">
               A rhythm, a feeling, a shared experience.
             </p>
             <div className="flex gap-3 mt-8 justify-center md:justify-start">
@@ -49,7 +49,7 @@ export function Footer() {
 
           <div>
             <h4 className="kiki-eyebrow opacity-70 mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="kiki-body-thin space-y-3 text-sm">
               <li className="flex items-center gap-2 justify-center md:justify-start">
                 <Mail size={14} /> hello@kikis.beach
               </li>
@@ -73,9 +73,9 @@ export function Footer() {
           />
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between mt-8 gap-3 text-xs opacity-70">
+        <div className="kiki-body-thin flex flex-col md:flex-row items-center justify-between mt-8 gap-3 text-xs opacity-70">
           <p>© 2026 KIKI'S · Celebrating 10 Summers</p>
-          <p className="kiki-serif-italic">by gnk·group</p>
+          <p className="kiki-subheader">by gnk·group</p>
         </div>
       </div>
     </footer>

@@ -63,29 +63,19 @@ export function HouseRulesModal({ open, onClose }: Props) {
               <h2
                 id="house-rules-title"
                 className="mt-3 text-3xl sm:text-5xl"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 900,
-                  letterSpacing: "-0.02em",
-                  textTransform: "uppercase",
-                  lineHeight: 1.02,
-                }}
               >
                 Our House
                 <br />
-                <span className="kiki-serif-italic normal-case text-[var(--kiki-terracotta)]">
+                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                   Rules
                 </span>
               </h2>
 
               <section className="mt-8">
-                <h3
-                  className="text-xl uppercase"
-                  style={{ fontFamily: "var(--font-display)", fontWeight: 900, letterSpacing: "-0.01em" }}
-                >
+                <h3 className="kiki-title text-xl">
                   Entrance
                 </h3>
-                <ul className="mt-4 space-y-3 text-[var(--kiki-ink)]/85">
+                <ul className="kiki-description mt-4 space-y-3 text-[var(--kiki-ink)]/85">
                   {[
                     "Beach entrance is only for members.",
                     "Minimum age is 23+ on Thursdays, Fridays & Saturdays.",
@@ -102,13 +92,10 @@ export function HouseRulesModal({ open, onClose }: Props) {
               </section>
 
               <section className="mt-8">
-                <h3
-                  className="text-xl uppercase"
-                  style={{ fontFamily: "var(--font-display)", fontWeight: 900, letterSpacing: "-0.01em" }}
-                >
+                <h3 className="kiki-title text-xl">
                   General Regulations
                 </h3>
-                <ul className="mt-4 space-y-3 text-[var(--kiki-ink)]/85">
+                <ul className="kiki-description mt-4 space-y-3 text-[var(--kiki-ink)]/85">
                   {[
                     "No violence, harassment, or drug use (ban applies).",
                     "Nannies are not allowed.",
@@ -123,7 +110,7 @@ export function HouseRulesModal({ open, onClose }: Props) {
                 </ul>
               </section>
 
-              <p className="mt-10 text-sm opacity-70 kiki-serif-italic">
+              <p className="mt-10 text-sm opacity-70 kiki-subheader">
                 Thank you for keeping the KIKI'S spirit alive.
               </p>
             </div>

@@ -45,11 +45,13 @@
   --input: transparent;
   --input-background: #ffffff;
   --switch-background: #e6ddcf;
-  --font-weight-thin: 200;
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
+  /* Per brand guidelines (page 8) — Roc Grotesk weights */
+  --font-weight-thin: 300;       /* Thin — body text small notes, tags, helper text */
+  --font-weight-normal: 400;     /* Regular — descriptions, subheaders, default <p> */
+  --font-weight-medium: 500;     /* Wide Medium — accent headlines / secondary emphasis */
+  --font-weight-extrabold: 800;  /* ExtraBold — titles in cards, sections, UI blocks */
   --font-weight-bold: 700;
-  --font-weight-black: 900;
+  --font-weight-black: 900;      /* Wide Black — main headlines, hero titles, quotes */
   --ring: var(--kiki-terracotta);
 
   --chart-1: var(--kiki-terracotta);
@@ -148,25 +150,53 @@
   /* Never let a stray child blow out the viewport on mobile. */
   img, video { max-width: 100%; height: auto; }
 
-  h1, h2, h3, h4 {
+  /* h1 / h2 → headlines (Wide Black, ALL CAPS) */
+  h1, h2 {
     font-family: var(--font-display);
     font-weight: var(--font-weight-black);
     letter-spacing: -0.01em;
     line-height: 1.02;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  /* h3 / h4 → titles (Roc Grotesk ExtraBold, regular width, no caps lock) */
+  h3, h4 {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.005em;
+    line-height: 1.1;
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  h1 { font-size: clamp(2.25rem, 8vw, 7.5rem); text-transform: uppercase; }
-  h2 { font-size: clamp(1.875rem, 5vw, 4.5rem); text-transform: uppercase; }
-  h3 { font-size: 1.5rem; font-weight: var(--font-weight-bold); }
-  h4 { font-size: 1.125rem; font-weight: var(--font-weight-medium); }
+  h1 { font-size: clamp(2.25rem, 8vw, 7.5rem); }
+  h2 { font-size: clamp(1.875rem, 5vw, 4.5rem); }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.125rem; }
+
+  /* p → descriptions (Roc Grotesk Regular) */
+  p { font-family: var(--font-body); font-weight: var(--font-weight-normal); line-height: 1.55; }
+
+  small { font-family: var(--font-body); font-weight: var(--font-weight-thin); }
 
   label, button { font-weight: var(--font-weight-medium); }
 }
 
-/* Reusable brand utilities */
+/* ============================================================
+   KIKI'S Typography System — utility classes
+   Single source of truth. No inline font styles in components.
+   ============================================================ */
 @layer components {
+  /* Roc Grotesk Wide BLACK · ALL CAPS · main headlines, hero titles, quotes */
+  .kiki-headline {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-black);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+  /* Roc Grotesk Wide MEDIUM · ALL CAPS · accent headlines, eyebrows, small labels */
   .kiki-eyebrow {
     font-family: var(--font-display);
     font-weight: var(--font-weight-medium);
@@ -174,15 +204,45 @@
     letter-spacing: 0.18em;
     font-size: 0.75rem;
   }
+  /* Roc Grotesk EXTRABOLD · titles in cards, sections, UI blocks */
+  .kiki-title {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+  }
+  /* Roc Grotesk REGULAR · descriptions, subheadings, paragraphs */
+  .kiki-description {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.55;
+  }
+  /* Roc Grotesk THIN · body small notes, tags, helper text */
+  .kiki-body-thin {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-thin);
+    line-height: 1.55;
+  }
+  /* Awesome Serif Italic Tall · Title Case · editorial subheaders */
+  .kiki-subheader {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  /* Legacy alias — same as .kiki-subheader, retained for older markup */
   .kiki-serif-italic {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.01em;
   }
+  /* Scribo Brush Pro · always lowercase · rare decorative use */
   .kiki-script {
     font-family: var(--font-script);
     font-weight: 400;
+    text-transform: lowercase;
   }
   .kiki-container { max-width: 88rem; margin-inline: auto; padding-inline: 1.5rem; }
 
@@ -224,3 +284,18 @@
 }
 .kiki-float { animation: kiki-float 6s ease-in-out infinite; }
 .kiki-spin-slow { animation: kiki-spin-slow 30s linear infinite; }
+
+/* Soft drift used by the new graphic-element scatters — combines a gentle
+ * vertical bob with a slow rotation tweak and a subtle opacity pulse so the
+ * tiles never read as a static texture. The base transform is composed in
+ * inline style; the keyframes only tweak translateY/rotate/opacity. */
+@keyframes kiki-motif-drift {
+  0%   { filter: none; }
+  50%  { filter: brightness(1.05); }
+  100% { filter: none; }
+}
+.kiki-motif-drift {
+  animation: kiki-motif-drift 9s ease-in-out infinite,
+             kiki-float 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}

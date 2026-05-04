@@ -27,7 +27,7 @@ export function TestimonialCard({
       className={`relative rounded-[2rem] p-8 md:p-10 border border-[var(--border)] ${tones[tone]}`}
     >
       <Quote className="opacity-30 mb-4" size={32} />
-      <blockquote className="kiki-serif-italic text-xl md:text-2xl leading-snug">
+      <blockquote className="kiki-subheader text-xl md:text-2xl leading-snug">
         “{quote}”
       </blockquote>
       <figcaption className="mt-8 flex items-center gap-4">
@@ -39,10 +39,7 @@ export function TestimonialCard({
           className="w-12 h-12 rounded-full object-cover"
         />
         <div>
-          <div
-            className="uppercase text-sm"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 700, letterSpacing: "0.05em" }}
-          >
+          <div className="kiki-eyebrow text-sm tracking-[0.08em]">
             {name}
           </div>
           <div className="kiki-eyebrow opacity-70 text-[0.65rem]">{role}</div>

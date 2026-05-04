@@ -59,15 +59,12 @@ export function EventCard({
       </div>
 
       <div className="p-6 md:p-7">
-        <h3
-          className="text-2xl md:text-3xl uppercase leading-none"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 900, letterSpacing: "-0.02em" }}
-        >
+        <h3 className="kiki-title text-2xl md:text-3xl">
           {title}
         </h3>
-        <p className="kiki-serif-italic text-lg mt-2 opacity-80">{location}</p>
+        <p className="kiki-subheader text-lg mt-2 opacity-80">{location}</p>
 
-        <div className="mt-5 flex items-center justify-between text-sm opacity-80">
+        <div className="kiki-body-thin mt-5 flex items-center justify-between text-sm opacity-80">
           <span className="inline-flex items-center gap-2">
             <Calendar size={14} />
             {date}

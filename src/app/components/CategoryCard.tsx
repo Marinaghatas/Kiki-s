@@ -48,13 +48,10 @@ export function CategoryCard({
       </div>
 
       <div className="mt-5">
-        <h3
-          className="text-2xl md:text-3xl uppercase leading-none"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 900, letterSpacing: "-0.02em" }}
-        >
+        <h3 className="kiki-title text-2xl md:text-3xl">
           {title}
         </h3>
-        <p className="kiki-serif-italic text-base mt-2 opacity-80 max-w-xs">
+        <p className="kiki-subheader text-base mt-2 opacity-80 max-w-xs">
           {description}
         </p>
       </div>

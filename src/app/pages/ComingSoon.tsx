@@ -70,7 +70,7 @@ export function ComingSoon({ eyebrow, title, singleLine = false }: Props) {
 
           <Reveal delay={0.3}>
             <p
-              className="kiki-serif-italic text-3xl sm:text-5xl md:text-6xl mt-8 text-[var(--kiki-terracotta)] text-center"
+              className="kiki-subheader text-3xl sm:text-5xl md:text-6xl mt-8 text-[var(--kiki-terracotta)] text-center"
               style={{ lineHeight: 1.05 }}
             >
               See you in Summer 2026!
