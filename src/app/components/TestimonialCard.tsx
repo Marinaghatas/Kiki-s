@@ -24,25 +24,25 @@ export function TestimonialCard({
 }: TestimonialCardProps) {
   return (
     <figure
-      className={`relative rounded-[2rem] p-8 md:p-10 border border-[var(--border)] ${tones[tone]}`}
+      className={`relative rounded-[1.25rem] p-5 md:p-6 border border-[var(--border)] ${tones[tone]}`}
     >
-      <Quote className="opacity-30 mb-4" size={32} />
-      <blockquote className="kiki-subheader text-xl md:text-2xl leading-snug">
+      <Quote className="opacity-30 mb-2" size={20} />
+      <blockquote className="kiki-subheader text-sm md:text-base leading-snug">
         “{quote}”
       </blockquote>
-      <figcaption className="mt-8 flex items-center gap-4">
+      <figcaption className="mt-5 flex items-center gap-3">
         <img
           src={image}
           alt={name}
           loading="lazy"
           decoding="async"
-          className="w-12 h-12 rounded-full object-cover"
+          className="w-9 h-9 rounded-full object-cover"
         />
         <div>
-          <div className="kiki-eyebrow text-sm tracking-[0.08em]">
+          <div className="kiki-eyebrow text-xs tracking-[0.08em]">
             {name}
           </div>
-          <div className="kiki-eyebrow opacity-70 text-[0.65rem]">{role}</div>
+          <div className="kiki-eyebrow opacity-70 text-[0.55rem]">{role}</div>
         </div>
       </figcaption>
     </figure>

@@ -27,7 +27,7 @@ import {
 } from "./components/Motion";
 import { ArrowDown } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const IMG = {
   hero: "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=80",
@@ -67,7 +67,7 @@ export default function App() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroY = useTransform(heroProg, [0, 1], [0, 120]);
+  const heroY = useTransform(heroProg, [0, 1], [-8, 50]);
   const heroOpacity = useTransform(heroProg, [0, 1], [1, 0]);
 
   // Trim hero video to 0:46 and loop smoothly. Native <video loop> only
@@ -82,6 +82,27 @@ export default function App() {
     }
   };
 
+  // Pause the hero video when scrolled out of view. Decoding 1080p at 30fps
+  // while offscreen wastes a noticeable amount of CPU/GPU + battery on
+  // mobile and is a major cause of scroll jank further down the page.
+  useEffect(() => {
+    const v = videoRef.current;
+    const section = heroRef.current;
+    if (!v || !section) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="bg-[var(--kiki-cream)] text-[var(--kiki-ink)] min-h-screen">
       <Navbar />
@@ -92,7 +113,7 @@ export default function App() {
       <section
         id="home"
         ref={heroRef}
-        className="relative overflow-hidden kiki-grain min-h-[100svh]"
+        className="relative overflow-hidden kiki-grain min-h-[100svh] md:min-h-[60svh]"
       >
         {/* Background video — autoplay/muted/looped (trimmed to 0:46).
             No poster or section background: the video paints itself once
@@ -144,7 +165,7 @@ export default function App() {
 
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="kiki-container relative text-[var(--kiki-cream)] pt-12 md:pt-16 pb-24 md:pb-32 min-h-[100svh] flex flex-col"
+          className="kiki-container relative text-[var(--kiki-cream)] pt-28 md:pt-36 pb-12 md:pb-20 min-h-[100svh] md:min-h-[60svh] flex flex-col"
         >
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -158,9 +179,9 @@ export default function App() {
             </span>
           </motion.div>
 
-          <div className="flex flex-col items-center text-center my-auto">
+          <div className="flex flex-col items-center text-center my-auto md:-translate-y-12">
             <AnimatedLogo
-              className="w-full max-w-[980px] h-auto text-[var(--kiki-cream)]"
+              className="w-full max-w-[280px] sm:max-w-[380px] md:max-w-[480px] h-auto text-[var(--kiki-cream)]"
               scriptColor="var(--kiki-yellow)"
             />
 
@@ -168,7 +189,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
-              className="kiki-subheader text-2xl md:text-4xl mt-8 md:mt-10 max-w-3xl text-[var(--kiki-cream)]"
+              className="kiki-subheader text-[1.05rem] sm:text-[1.35rem] md:text-[2.025rem] mt-6 md:mt-10 max-w-3xl text-[var(--kiki-cream)] px-2"
             >
               A place where the day unfolds effortlessly and every moment flows
               into the next.
@@ -178,7 +199,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 0.85, y: 0 }}
               transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl text-sm md:text-base text-[var(--kiki-cream)]"
+              className="mt-5 md:mt-6 max-w-xl text-[0.85rem] md:text-[0.9rem] text-[var(--kiki-cream)] px-2"
             >
               From sun-soaked mornings on the beach to long afternoons around
               the table, and into nights filled with music and energy — KIKI'S
@@ -190,7 +211,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-10 flex flex-col sm:flex-row gap-4"
+              className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 scale-90 origin-top w-full sm:w-auto items-center"
             >
               <Button variant="primary" href="#book">
                 Book Now
@@ -207,7 +228,7 @@ export default function App() {
             animate={{ opacity: 0.7 }}
             transition={{ duration: 1, delay: 2.3 }}
             whileHover={{ opacity: 1, y: 2 }}
-            className="mt-10 inline-flex flex-col items-center gap-2 kiki-eyebrow self-center text-[var(--kiki-cream)]"
+            className="mt-6 md:mt-2 md:-translate-y-8 inline-flex flex-col items-center gap-2 kiki-eyebrow self-center text-[var(--kiki-cream)]"
           >
             See More
             <ArrowDown size={14} className="animate-bounce" />
@@ -268,7 +289,7 @@ export default function App() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="kiki-headline relative text-[12rem] md:text-[18rem] leading-[0.8] tracking-[-0.06em] text-[var(--kiki-terracotta)]"
+              className="kiki-headline relative text-[7rem] sm:text-[10rem] md:text-[18rem] leading-[0.8] tracking-[-0.06em] text-[var(--kiki-terracotta)]"
             >
               10
             </motion.div>
@@ -368,6 +389,86 @@ export default function App() {
       </section>
 
       {/* ============================================================
+          GALLERY — editorial masonry-ish grid
+         ============================================================ */}
+      <section id="gallery" className="relative py-24 md:py-32 px-6 bg-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28">
+        {/* Soft checker base — subtle and not competing with the photos */}
+        <div className="absolute inset-0">
+          <CheckerPattern bg="var(--kiki-cream)" color="var(--kiki-blush)" opacity={0.35} />
+        </div>
+        {/* Fish-scale band as a section divider on the top edge */}
+        <div className="absolute inset-x-0 top-0 h-24 pointer-events-none">
+          <FishScalePattern color="var(--kiki-soft-pink)" opacity={0.7} />
+        </div>
+        {/* Wavy-lines-with-dots accent on the bottom edge */}
+        <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none">
+          <WavyLinesDotsPattern bg="transparent" opacity={0.35} />
+        </div>
+        {/* Decorative graphic elements */}
+        <Sunburst
+          size={180}
+          color="var(--kiki-blush)"
+          className="absolute top-16 right-8 opacity-70 kiki-spin-slow pointer-events-none"
+        />
+        <DiamondBurst
+          size={130}
+          color="var(--kiki-terracotta)"
+          className="absolute bottom-24 left-6 opacity-30 hidden md:block kiki-float pointer-events-none"
+        />
+        <div className="kiki-container relative">
+          <div className="flex flex-col md:flex-row items-center md:items-end justify-center md:justify-between mb-12 text-center md:text-left gap-4">
+            <div>
+              <Reveal>
+                <p className="kiki-eyebrow opacity-70">Memories</p>
+              </Reveal>
+              <Reveal delay={0.1} as="h2" className="mt-3">
+                <TextMask text="Gallery of" />
+                <br />
+                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
+                  <TextMask text="Good Vibes" delay={0.2} />
+                </span>
+              </Reveal>
+            </div>
+            <Reveal delay={0.3}>
+              <a href="#" className="kiki-eyebrow hidden md:inline-block opacity-70 hover:opacity-100">
+                View archive →
+              </a>
+            </Reveal>
+          </div>
+
+          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            {[
+              { src: IMG.gallery1, span: "md:row-span-2 md:col-span-2 aspect-square md:aspect-auto" },
+              { src: IMG.gallery2, span: "aspect-square" },
+              { src: IMG.gallery3, span: "aspect-square" },
+              { src: IMG.gallery4, span: "aspect-square" },
+              { src: IMG.gallery5, span: "aspect-square" },
+              { src: IMG.gallery6, span: "md:col-span-2 aspect-square md:aspect-[2/1]" },
+              { src: IMG.gallery7, span: "aspect-square" },
+              { src: IMG.gallery8, span: "aspect-square" },
+            ].map((g, i) => (
+              <StaggerItem
+                key={i}
+                className={`relative rounded-2xl overflow-hidden group cursor-pointer ${g.span}`}
+              >
+                <motion.img
+                  src={g.src}
+                  alt={`Gallery ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full object-cover"
+                  style={{ filter: "saturate(0.9) contrast(1.02)" }}
+                />
+                <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/0 group-hover:bg-[var(--kiki-terracotta)]/30 transition-colors" />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ============================================================
           NIGHTS — the high-contrast dark moment
          ============================================================ */}
       <section className="relative py-24 md:py-32 px-6 bg-[var(--kiki-ink)] text-[var(--kiki-cream)] overflow-hidden">
@@ -455,89 +556,9 @@ export default function App() {
       </section>
 
       {/* ============================================================
-          GALLERY — editorial masonry-ish grid
-         ============================================================ */}
-      <section id="gallery" className="relative py-24 md:py-32 px-6 bg-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28">
-        {/* Soft checker base — subtle and not competing with the photos */}
-        <div className="absolute inset-0">
-          <CheckerPattern bg="var(--kiki-cream)" color="var(--kiki-blush)" opacity={0.35} />
-        </div>
-        {/* Fish-scale band as a section divider on the top edge */}
-        <div className="absolute inset-x-0 top-0 h-24 pointer-events-none">
-          <FishScalePattern color="var(--kiki-soft-pink)" opacity={0.7} />
-        </div>
-        {/* Wavy-lines-with-dots accent on the bottom edge */}
-        <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none">
-          <WavyLinesDotsPattern bg="transparent" opacity={0.35} />
-        </div>
-        {/* Decorative graphic elements */}
-        <Sunburst
-          size={180}
-          color="var(--kiki-blush)"
-          className="absolute top-16 right-8 opacity-70 kiki-spin-slow pointer-events-none"
-        />
-        <DiamondBurst
-          size={130}
-          color="var(--kiki-terracotta)"
-          className="absolute bottom-24 left-6 opacity-30 hidden md:block kiki-float pointer-events-none"
-        />
-        <div className="kiki-container relative">
-          <div className="flex flex-col md:flex-row items-center md:items-end justify-center md:justify-between mb-12 text-center md:text-left gap-4">
-            <div>
-              <Reveal>
-                <p className="kiki-eyebrow opacity-70">Memories</p>
-              </Reveal>
-              <Reveal delay={0.1} as="h2" className="mt-3">
-                <TextMask text="Gallery of" />
-                <br />
-                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
-                  <TextMask text="Good Vibes" delay={0.2} />
-                </span>
-              </Reveal>
-            </div>
-            <Reveal delay={0.3}>
-              <a href="#" className="kiki-eyebrow hidden md:inline-block opacity-70 hover:opacity-100">
-                View archive →
-              </a>
-            </Reveal>
-          </div>
-
-          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {[
-              { src: IMG.gallery1, span: "md:row-span-2 md:col-span-2 aspect-square md:aspect-auto" },
-              { src: IMG.gallery2, span: "aspect-square" },
-              { src: IMG.gallery3, span: "aspect-square" },
-              { src: IMG.gallery4, span: "aspect-square" },
-              { src: IMG.gallery5, span: "aspect-square" },
-              { src: IMG.gallery6, span: "md:col-span-2 aspect-square md:aspect-[2/1]" },
-              { src: IMG.gallery7, span: "aspect-square" },
-              { src: IMG.gallery8, span: "aspect-square" },
-            ].map((g, i) => (
-              <StaggerItem
-                key={i}
-                className={`relative rounded-2xl overflow-hidden group cursor-pointer ${g.span}`}
-              >
-                <motion.img
-                  src={g.src}
-                  alt={`Gallery ${i + 1}`}
-                  loading="lazy"
-                  decoding="async"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover"
-                  style={{ filter: "saturate(0.9) contrast(1.02)" }}
-                />
-                <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/0 group-hover:bg-[var(--kiki-terracotta)]/30 transition-colors" />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* ============================================================
           TESTIMONIALS
          ============================================================ */}
-      <section className="relative py-24 md:py-32 px-6 bg-[var(--kiki-blush)] overflow-hidden">
+      <section className="relative py-16 md:py-20 px-6 bg-[var(--kiki-blush)] overflow-hidden">
         {/* Distinct testimonials texture — soft ribbon swirls anchored to the corners */}
         <div className="absolute inset-0 pointer-events-none opacity-60">
           <RibbonSwirlsPattern color="var(--kiki-soft-pink)" bg="transparent" />
@@ -567,7 +588,7 @@ export default function App() {
                 <span className="h-px w-8 bg-[var(--kiki-terracotta)]/50" />
               </p>
             </Reveal>
-            <Reveal delay={0.1} as="h2" className="mt-3">
+            <Reveal delay={0.1} as="h2" className="mt-3 text-[clamp(1.5rem,4vw,3.6rem)]">
               <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
                 <TextMask text="Loved" />
               </span>{" "}

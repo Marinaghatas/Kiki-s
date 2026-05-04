@@ -6,56 +6,135 @@
  *   Subheaders              → Awesome Serif Italic Tall (Title Case)
  *   Accent script           → Scribo Brush Pro (lowercase, rarely alone)
  *
- * The licensed brand fonts aren't on Google Fonts. We load the closest free
- * analogues and alias them to the brand family names so the app references
- * them transparently. Drop the licensed files into /public/fonts later and
- * override the @font-face src — no component changes needed.
- *
- *   Roc Grotesk Wide (Black)  → Bowlby One (ultra wide, heavy display)
- *   Roc Grotesk Wide (Medium) → Chivo Black / Archivo Black
- *   Roc Grotesk (body)        → Archivo (variable 100–900)
- *   Awesome Serif Italic Tall → DM Serif Display Italic
- *   Scribo Brush Pro          → Caveat Brush / Homemade Apple
+ * Licensed font files live under /public and are served from the site root.
+ * Spaces in folder names are URL-encoded (%20). Scribo Brush Pro is not
+ * included; we keep the Caveat Brush Google fallback for the script accent.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:ital,wght@0,100..900;1,100..900&family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Caveat+Brush&family=Homemade+Apple&display=swap');
+/* Google Font fallbacks (Caveat Brush / Homemade Apple) are now loaded via
+ * a non-blocking <link rel="preload" as="style"> tag in index.html so they
+ * don't block initial CSS parse. The .otf brand fonts above are local. */
 
-/* ---- Roc Grotesk Wide (for headlines, logo, accents) ---- */
+/* ============================================================
+   Roc Grotesk Wide — headlines, logo, hero titles
+   ============================================================ */
 @font-face {
   font-family: 'Roc Grotesk Wide';
-  src: local('Bowlby One');
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Wide_Black.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
-  size-adjust: 100%;
 }
 @font-face {
   font-family: 'Roc Grotesk Wide';
-  src: local('Archivo Black');
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Wide_ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk Wide';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Wide_Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk Wide';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Wide_Medium.otf') format('opentype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
-
-/* ---- Roc Grotesk (body face — thin / regular / extrabold) ---- */
 @font-face {
-  font-family: 'Roc Grotesk';
-  src: local('Archivo');
-  font-weight: 100 900;
+  font-family: 'Roc Grotesk Wide';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Wide.otf') format('opentype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-/* ---- Awesome Serif Italic Tall (subheaders — Title Case) ---- */
+/* ============================================================
+   Roc Grotesk — body, descriptions, card titles (ExtraBold)
+   ============================================================ */
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Thin.otf') format('opentype');
+  font-weight: 100 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roc Grotesk';
+  src: url('/Roc%20Grotesk/fonnts.com-Roc_Grotesk_Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   Awesome Serif Italic Tall — editorial subheaders (Title Case)
+   ============================================================ */
 @font-face {
   font-family: 'Awesome Serif';
-  src: local('DM Serif Display');
-  font-weight: 400 700;
+  src: url('/Awesome%20Serif%20Desktop%20Fonts/Regular%20Fonts/Italic/AwesomeSerifItalic-Tall.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Awesome Serif';
+  src: url('/Awesome%20Serif%20Desktop%20Fonts/Regular%20Fonts/Italic/AwesomeSerifItalic-MediumTall.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Awesome Serif';
+  src: url('/Awesome%20Serif%20Desktop%20Fonts/Regular%20Fonts/Italic/AwesomeSerifItalic-SemBdTall.otf') format('opentype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Awesome Serif';
+  src: url('/Awesome%20Serif%20Desktop%20Fonts/Regular%20Fonts/Italic/AwesomeSerifItalic-BoldTall.otf') format('opentype');
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 
-/* ---- Scribo Brush Pro (accent script) ---- */
+/* ============================================================
+   Scribo Brush Pro — accent script (Caveat Brush fallback for now)
+   ============================================================ */
 @font-face {
   font-family: 'Scribo Brush Pro';
   src: local('Caveat Brush'), local('Homemade Apple');

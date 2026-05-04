@@ -127,6 +127,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Tailwind font utilities → brand fonts (font-sans, font-serif, font-mono) */
+  --font-sans: 'Roc Grotesk', 'Archivo', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Awesome Serif', 'DM Serif Display', 'Playfair Display', Georgia, serif;
+  --font-mono: 'Roc Grotesk', 'Archivo', ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -150,8 +155,8 @@
   /* Never let a stray child blow out the viewport on mobile. */
   img, video { max-width: 100%; height: auto; }
 
-  /* h1 / h2 → headlines (Wide Black, ALL CAPS) */
-  h1, h2 {
+  /* All headlines → Roc Grotesk Wide, ALL CAPS */
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: var(--font-weight-black);
     letter-spacing: -0.01em;
@@ -160,20 +165,13 @@
     overflow-wrap: anywhere;
     word-break: break-word;
   }
-  /* h3 / h4 → titles (Roc Grotesk ExtraBold, regular width, no caps lock) */
-  h3, h4 {
-    font-family: var(--font-body);
-    font-weight: var(--font-weight-extrabold);
-    letter-spacing: -0.005em;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
 
   h1 { font-size: clamp(2.25rem, 8vw, 7.5rem); }
   h2 { font-size: clamp(1.875rem, 5vw, 4.5rem); }
   h3 { font-size: 1.5rem; }
   h4 { font-size: 1.125rem; }
+  h5 { font-size: 1rem; }
+  h6 { font-size: 0.875rem; }
 
   /* p → descriptions (Roc Grotesk Regular) */
   p { font-family: var(--font-body); font-weight: var(--font-weight-normal); line-height: 1.55; }
@@ -204,7 +202,7 @@
     letter-spacing: 0.18em;
     font-size: 0.75rem;
   }
-  /* Roc Grotesk EXTRABOLD · titles in cards, sections, UI blocks */
+  /* Roc Grotesk EXTRABOLD · titles in cards, sections, UI blocks (recommended for titles) */
   .kiki-title {
     font-family: var(--font-body);
     font-weight: var(--font-weight-extrabold);
@@ -282,20 +280,20 @@
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
-.kiki-float { animation: kiki-float 6s ease-in-out infinite; }
-.kiki-spin-slow { animation: kiki-spin-slow 30s linear infinite; }
-
-/* Soft drift used by the new graphic-element scatters — combines a gentle
- * vertical bob with a slow rotation tweak and a subtle opacity pulse so the
- * tiles never read as a static texture. The base transform is composed in
- * inline style; the keyframes only tweak translateY/rotate/opacity. */
+/* Continuous decorative animations — gated so they only run on desktop with
+ * no reduced-motion preference. On phones / tablets / battery-saver users,
+ * motifs render static, eliminating constant compositing + paint cost. */
 @keyframes kiki-motif-drift {
   0%   { filter: none; }
   50%  { filter: brightness(1.05); }
   100% { filter: none; }
 }
-.kiki-motif-drift {
-  animation: kiki-motif-drift 9s ease-in-out infinite,
-             kiki-float 11s ease-in-out infinite;
-  will-change: transform, opacity;
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .kiki-float { animation: kiki-float 6s ease-in-out infinite; }
+  .kiki-spin-slow { animation: kiki-spin-slow 30s linear infinite; }
+  .kiki-motif-drift {
+    animation: kiki-motif-drift 9s ease-in-out infinite,
+               kiki-float 11s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
 }

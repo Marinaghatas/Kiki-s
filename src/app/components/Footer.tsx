@@ -1,5 +1,4 @@
 import { Instagram, Facebook, Mail, Phone, MapPin } from "lucide-react";
-import { Logo } from "./Logo";
 import { Sunburst } from "./Motifs";
 
 export function Footer() {
@@ -63,13 +62,14 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant wordmark-as-footer */}
+        {/* Brand mark — footer */}
         <div className="relative flex items-center justify-center py-8 border-t border-[var(--kiki-ink)]/15">
-          <Logo
-            variant="beach"
-            className="w-full max-w-[92%] h-auto text-[var(--kiki-cream)]"
-            color="#ffffff"
-            scriptColor="var(--kiki-yellow)"
+          <img
+            src="/kikis-hero.png"
+            alt="KIKI'S"
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full max-w-[280px] md:max-w-[360px] object-contain"
           />
         </div>
 

@@ -56,6 +56,8 @@ export function Stagger({
   className?: string;
   amount?: number;
 }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -75,6 +77,8 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div className={className} variants={staggerItem}>
       {children}
@@ -144,6 +148,9 @@ export function TextMask({
 }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
+  if (reduce) {
+    return <span className={className} style={{ display: "inline-block" }}>{text}</span>;
+  }
   return (
     <span className={className} style={{ display: "inline-block" }}>
       {words.map((w, i) => (
@@ -152,7 +159,7 @@ export function TextMask({
           style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.2em", lineHeight: 1.05 }}
         >
           <motion.span
-            initial={reduce ? false : { y: "100%" }}
+            initial={{ y: "100%" }}
             whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{

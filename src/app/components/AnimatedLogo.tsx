@@ -15,21 +15,22 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function AnimatedLogo({ className }: Props) {
   const reduce = useReducedMotion();
 
+  // Above-the-fold LCP candidate — load eagerly with high priority.
+  const imgProps = {
+    src: "/kikis-hero.png",
+    alt: "KIKI'S Beach",
+    className,
+    decoding: "async" as const,
+    fetchPriority: "high" as const,
+  };
+
   if (reduce) {
-    return (
-      <img
-        src="/kikis-hero.png"
-        alt="KIKI'S Beach"
-        className={className}
-      />
-    );
+    return <img {...imgProps} />;
   }
 
   return (
     <motion.img
-      src="/kikis-hero.png"
-      alt="KIKI'S Beach"
-      className={className}
+      {...imgProps}
       initial={{ opacity: 0, y: 90, scale: 0.92 }}
       animate={{
         opacity: 1,

@@ -97,9 +97,14 @@ export function Crane({ className, color = "var(--kiki-terracotta)", size = 110 
    tile-perfect repeats. Component API (color, bg, opacity) is preserved.
    ========================================================================= */
 
-/** Pseudo-random sequence — deterministic so SSR / re-renders stay stable. */
-function scatter(seed: number) {
-  const out: { x: number; y: number; r: number; s: number; src: string; o: number }[] = [];
+/** Pseudo-random sequence — deterministic so SSR / re-renders stay stable.
+ *  Cached per seed so 9 scatter sections don't recompute on each render. */
+type ScatterItem = { x: number; y: number; r: number; s: number; src: string; o: number };
+const scatterCache = new Map<number, ScatterItem[]>();
+function scatter(seed: number): ScatterItem[] {
+  const cached = scatterCache.get(seed);
+  if (cached) return cached;
+  const out: ScatterItem[] = [];
   const srcs = ["/elm01.png", "/elm02.png", "/elm03.png", "/elm04.png"];
   let v = seed;
   for (let i = 0; i < 18; i++) {
@@ -117,6 +122,7 @@ function scatter(seed: number) {
     const o = 0.5 + (v / 233280) * 0.5; // 0.5–1.0 inside the parent opacity
     out.push({ x, y, r, s, src: srcs[idx], o });
   }
+  scatterCache.set(seed, out);
   return out;
 }
 

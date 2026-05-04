@@ -55,13 +55,13 @@ export function ComingSoon({ eyebrow, title, singleLine = false }: Props) {
           </Reveal>
 
           {singleLine ? (
-            <Reveal delay={0.1} as="h1" className="mt-5 text-center w-full whitespace-nowrap px-[0.1em]">
+            <Reveal delay={0.1} as="h1" className="mt-5 text-center w-full px-[0.1em] text-[clamp(2rem,11vw,7.5rem)] break-words">
               <TextMask text={title} />
             </Reveal>
           ) : (
-            <Reveal delay={0.1} as="h1" className="mt-5 text-center w-full flex flex-col items-center">
+            <Reveal delay={0.1} as="h1" className="mt-5 text-center w-full flex flex-col items-center text-[clamp(2rem,9vw,7.5rem)] leading-[0.95]">
               {title.split(" ").map((word, i) => (
-                <span key={i} className="block text-center w-full">
+                <span key={i} className="block text-center w-full whitespace-nowrap">
                   <TextMask text={word} delay={i * 0.08} />
                 </span>
               ))}
@@ -70,7 +70,7 @@ export function ComingSoon({ eyebrow, title, singleLine = false }: Props) {
 
           <Reveal delay={0.3}>
             <p
-              className="kiki-subheader text-3xl sm:text-5xl md:text-6xl mt-8 text-[var(--kiki-terracotta)] text-center"
+              className="kiki-subheader text-[clamp(1.5rem,6vw,3.75rem)] mt-8 text-[var(--kiki-terracotta)] text-center"
               style={{ lineHeight: 1.05 }}
             >
               See you in Summer 2026!
