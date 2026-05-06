@@ -63,10 +63,14 @@ export function HouseRulesModal({ open, onClose }: Props) {
               <h2
                 id="house-rules-title"
                 className="mt-3 text-3xl sm:text-5xl"
+                style={{ fontWeight: 900, lineHeight: 0.95 }}
               >
                 Our House
                 <br />
-                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
+                <span
+                  className="kiki-subheader uppercase text-[var(--kiki-terracotta)]"
+                  style={{ fontWeight: 700 }}
+                >
                   Rules
                 </span>
               </h2>

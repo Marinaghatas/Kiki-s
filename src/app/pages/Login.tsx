@@ -28,7 +28,7 @@ export function Login() {
       <section className="relative overflow-hidden bg-[var(--kiki-blush)] kiki-grain min-h-[100svh] pt-32 pb-20 flex items-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.8, rotate: -30 }}
-          animate={{ opacity: 0.35, scale: 1, rotate: 0 }}
+          animate={{ opacity: 0.17, scale: 1, rotate: 0 }}
           transition={{ duration: 1.6, ease: EASE }}
           className="absolute -top-24 -right-24 kiki-spin-slow pointer-events-none"
         >
@@ -37,7 +37,7 @@ export function Login() {
 
         <motion.div
           initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 0.5, y: 0 }}
+          animate={{ opacity: 0.25, y: 0 }}
           transition={{ duration: 1.2, delay: 0.4, ease: EASE }}
           className="absolute bottom-10 left-6 md:left-16 kiki-float pointer-events-none hidden sm:block"
         >
@@ -50,10 +50,18 @@ export function Login() {
             <Reveal>
               <p className="kiki-eyebrow opacity-70">Members Area</p>
             </Reveal>
-            <Reveal delay={0.1} as="h1" className="mt-4 whitespace-nowrap pl-[0.1em]">
+            <Reveal
+              delay={0.1}
+              as="h1"
+              className="mt-4 whitespace-nowrap pl-[0.1em]"
+              style={{ fontWeight: 900, lineHeight: 0.95 }}
+            >
               <TextMask text="Welcome" />
               <br />
-              <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
+              <span
+                className="kiki-subheader uppercase text-[var(--kiki-terracotta)]"
+                style={{ fontWeight: 700 }}
+              >
                 <TextMask text="Back." delay={0.2} />
               </span>
             </Reveal>
@@ -82,9 +90,15 @@ export function Login() {
               className="relative w-full max-w-lg ml-auto rounded-[2rem] bg-[var(--kiki-cream)] border border-[var(--border)] shadow-xl p-8 sm:p-10"
             >
               <p className="kiki-eyebrow opacity-70">Sign In</p>
-              <h2 className="mt-3 text-3xl sm:text-4xl">
+              <h2
+                className="mt-3 text-3xl sm:text-4xl"
+                style={{ fontWeight: 900, lineHeight: 0.95 }}
+              >
                 Member
-                <span className="kiki-subheader normal-case text-[var(--kiki-terracotta)]">
+                <span
+                  className="kiki-subheader uppercase text-[var(--kiki-terracotta)]"
+                  style={{ fontWeight: 700 }}
+                >
                   {" "}Login
                 </span>
               </h2>

@@ -1,4 +1,4 @@
-import { ReactNode, useRef } from "react";
+import { CSSProperties, ReactNode, useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion, Variants } from "motion/react";
 
 /* ---------- timing ---------- */
@@ -10,6 +10,7 @@ type RevealProps = {
   delay?: number;
   y?: number;
   className?: string;
+  style?: CSSProperties;
   once?: boolean;
   as?: "div" | "section" | "span" | "h1" | "h2" | "h3" | "p" | "article";
 };
@@ -19,6 +20,7 @@ export function Reveal({
   delay = 0,
   y = 28,
   className,
+  style,
   once = true,
   as = "div",
 }: RevealProps) {
@@ -31,6 +33,7 @@ export function Reveal({
       viewport={{ once, amount: 0.25 }}
       transition={{ duration: 0.9, delay, ease: EASE }}
       className={className}
+      style={style}
     >
       {children}
     </MotionTag>

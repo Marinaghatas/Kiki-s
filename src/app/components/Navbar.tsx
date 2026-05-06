@@ -27,6 +27,7 @@ const secondaryItems: NavItem[] = [
   { kind: "section", section: "gallery", label: "Gallery" },
   { kind: "to", to: "/kikis-white", label: "Kiki's White" },
   { kind: "to", to: "/login", label: "Login" },
+  { kind: "cta", href: "#book", label: "Book Now" },
 ];
 
 export function Navbar() {
@@ -64,14 +65,26 @@ export function Navbar() {
   // refs avoid stale closures inside the rAF scroll handler
   const lastY = useRef(0);
   const ticking = useRef(false);
+  const openRef = useRef(open);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   useEffect(() => {
     const SCROLLED_AT = 40;
     const HIDE_THRESHOLD = 8; // ignore micro-scrolls (trackpad jitter)
     const TOP_LOCK = 80; // never hide while at the very top
 
+    // Pick whichever element is actually scrolling (handles overflow-x:hidden
+    // on body, which can shift the scroll container off the document element).
+    const getScrollY = () =>
+      window.scrollY ||
+      document.documentElement.scrollTop ||
+      document.body.scrollTop ||
+      0;
+
     const update = () => {
-      const y = window.scrollY;
+      const y = getScrollY();
       const diff = y - lastY.current;
 
       setIsScrolled(y > SCROLLED_AT);
@@ -81,7 +94,7 @@ export function Navbar() {
           setHidden(false);
         } else if (diff > 0) {
           setHidden(true);
-          if (open) setOpen(false);
+          if (openRef.current) setOpen(false);
         } else {
           setHidden(false);
         }
@@ -97,11 +110,15 @@ export function Navbar() {
       }
     };
 
-    lastY.current = window.scrollY;
+    lastY.current = getScrollY();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true } as any);
+    };
+  }, []);
 
   // Close on Escape, and on click outside the panel/trigger.
   useEffect(() => {
@@ -178,16 +195,17 @@ export function Navbar() {
   const renderPanel = (item: NavItem) => {
     if (item.kind === "cta") {
       return (
-        <a
-          key={item.label}
-          href={item.href}
-          onClick={close}
-          className="group relative inline-flex items-center justify-center gap-2 bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] px-6 py-3 rounded-full overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
-        >
-          <span className="absolute inset-0 -translate-x-full bg-[var(--kiki-ink)] transition-transform duration-400 ease-out group-hover:translate-x-0" />
-          <span className="kiki-eyebrow relative z-10">{item.label}</span>
-          <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--kiki-yellow)] group-hover:scale-150 transition-transform" />
-        </a>
+        <div key={item.label} className="px-6 pt-3 pb-1">
+          <a
+            href={item.href}
+            onClick={close}
+            className="group relative flex items-center justify-center gap-2 bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] px-6 py-3 rounded-full overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
+          >
+            <span className="absolute inset-0 -translate-x-full bg-[var(--kiki-ink)] transition-transform duration-400 ease-out group-hover:translate-x-0" />
+            <span className="kiki-eyebrow relative z-10">{item.label}</span>
+            <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--kiki-yellow)] group-hover:scale-150 transition-transform" />
+          </a>
+        </div>
       );
     }
 
@@ -242,37 +260,13 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hidden ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className="fixed top-0 left-0 right-0 z-50"
+        style={{
+          transform: hidden ? "translate3d(0,-100%,0)" : "translate3d(0,0,0)",
+          transition: "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)",
+          willChange: "transform",
+        }}
       >
-        {/* Marquee ticker */}
-        <div className="bg-[var(--kiki-ink)] text-[var(--kiki-cream)] py-2 overflow-hidden">
-          <div className="kiki-marquee">
-            {Array.from({ length: 2 }).map((_, g) => (
-              <div key={g} className="flex items-center gap-12 pr-12 shrink-0">
-                {[
-                  "SUMMER 2026",
-                  "· 10 YEARS OF KIKI'S ·",
-                  "NORTH COAST",
-                  "· KIKI'S BEACH ·",
-                  "MEMBERS CLUB OPEN",
-                  "· SAHEL SEASON ·",
-                  "BOOK YOUR SUMMER",
-                  "· KIKI'S BEACH ·",
-                ].map((t, i) => (
-                  <span
-                    key={i}
-                    className="kiki-eyebrow text-[0.7rem] tracking-[0.3em]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
         <nav
           className={`transition-all duration-300 ${
             isScrolled

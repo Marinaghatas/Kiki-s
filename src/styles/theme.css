@@ -142,7 +142,14 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
-    font-feature-settings: "ss01", "ss02";
+    font-weight: var(--font-weight-normal);
+    font-size: 1.0625rem;            /* ~17px — comfortable reading size */
+    line-height: 1.65;               /* generous body rhythm */
+    letter-spacing: 0.005em;         /* subtle openness on body */
+    font-feature-settings: "ss01", "ss02", "kern";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
@@ -155,30 +162,79 @@
   /* Never let a stray child blow out the viewport on mobile. */
   img, video { max-width: 100%; height: auto; }
 
-  /* All headlines → Roc Grotesk Wide, ALL CAPS */
+  /* Headlines — distinguished by size, line-height, and tracking only.
+     No bold weights anywhere; weight stays at normal across all levels. */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-black);
-    letter-spacing: -0.01em;
-    line-height: 1.02;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-normal);
     text-transform: uppercase;
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  h1 { font-size: clamp(2.25rem, 8vw, 7.5rem); }
-  h2 { font-size: clamp(1.875rem, 5vw, 4.5rem); }
-  h3 { font-size: 1.5rem; }
-  h4 { font-size: 1.125rem; }
-  h5 { font-size: 1rem; }
-  h6 { font-size: 0.875rem; }
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 7.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5em;
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.5em;
+  }
+  h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5em;
+  }
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    margin-bottom: 0.4em;
+  }
+  h5 {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.4em;
+  }
+  h6 {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4em;
+  }
 
-  /* p → descriptions (Roc Grotesk Regular) */
-  p { font-family: var(--font-body); font-weight: var(--font-weight-normal); line-height: 1.55; }
+  /* Paragraph — comfortable measure & rhythm */
+  p {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+    margin-bottom: 1em;
+  }
+  p:last-child { margin-bottom: 0; }
 
-  small { font-family: var(--font-body); font-weight: var(--font-weight-thin); }
+  small {
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-light);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+  }
 
+  /* UI elements — medium is the visual cap; no bold */
   label, button { font-weight: var(--font-weight-medium); }
+
+  /* Anything that requested bold/semibold/extrabold/black falls back to
+     medium so emphasis comes from size & spacing, not stroke weight. */
+  b, strong { font-weight: var(--font-weight-medium); }
+  .font-bold, .font-extrabold, .font-black, .font-semibold {
+    font-weight: var(--font-weight-medium) !important;
+  }
 }
 
 /* ============================================================
@@ -186,55 +242,63 @@
    Single source of truth. No inline font styles in components.
    ============================================================ */
 @layer components {
-  /* Roc Grotesk Wide BLACK · ALL CAPS · main headlines, hero titles, quotes */
+  /* Headline — same regular weight as h1–h6; differentiation via size + tracking */
   .kiki-headline {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-black);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-normal);
     text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 1.02;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
   }
-  /* Roc Grotesk Wide MEDIUM · ALL CAPS · accent headlines, eyebrows, small labels */
+  /* Eyebrow — small label, medium weight (the cap), wide tracking for clarity */
   .kiki-eyebrow {
     font-family: var(--font-display);
     font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
     font-size: 0.75rem;
+    line-height: 1.5;
   }
-  /* Roc Grotesk EXTRABOLD · titles in cards, sections, UI blocks (recommended for titles) */
+  /* Card / block titles — medium weight ceiling, generous tracking */
   .kiki-title {
     font-family: var(--font-body);
-    font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-medium);
     letter-spacing: -0.005em;
-    line-height: 1.1;
+    line-height: 1.25;
   }
-  /* Roc Grotesk REGULAR · descriptions, subheadings, paragraphs */
+  /* Body description — readable measure */
   .kiki-description {
     font-family: var(--font-body);
     font-weight: var(--font-weight-normal);
-    line-height: 1.55;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
   }
-  /* Roc Grotesk THIN · body small notes, tags, helper text */
+  /* Helper / fine-print text — light weight only when type size is large enough */
   .kiki-body-thin {
     font-family: var(--font-body);
-    font-weight: var(--font-weight-thin);
-    line-height: 1.55;
+    font-weight: var(--font-weight-light);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
   }
-  /* Awesome Serif Italic Tall · Title Case · editorial subheaders */
+  /* Editorial highlight — inherits parent family so a sentence stays in
+     a single Roc Grotesk family. Differentiation via lighter weight only
+     (no italic, no bold). Used to soften words inside a headline. */
   .kiki-subheader {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    text-transform: none;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
   }
   /* Legacy alias — same as .kiki-subheader, retained for older markup */
   .kiki-serif-italic {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    text-transform: none;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
   }
   /* Scribo Brush Pro · always lowercase · rare decorative use */
   .kiki-script {

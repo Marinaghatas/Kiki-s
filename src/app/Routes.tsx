@@ -18,7 +18,7 @@ export function AppRoutes() {
         />
         <Route
           path="/events"
-          element={<ComingSoon eyebrow="Events" title="Summer Programme" />}
+          element={<ComingSoon eyebrow="Events" title="Summer Program" />}
         />
         <Route
           path="/kikis-white"
