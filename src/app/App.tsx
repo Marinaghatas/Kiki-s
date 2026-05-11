@@ -113,7 +113,7 @@ export default function App() {
       <section
         id="home"
         ref={heroRef}
-        className="relative overflow-hidden kiki-grain min-h-[100svh] md:min-h-[60svh]"
+        className="relative overflow-hidden kiki-grain min-h-[100svh] md:min-h-[100svh]"
       >
         {/* Background video — autoplay/muted/looped (trimmed to 0:46).
             No poster or section background: the video paints itself once
@@ -137,62 +137,8 @@ export default function App() {
         <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/15 mix-blend-multiply pointer-events-none" />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -30 }}
-          animate={{ opacity: 0.22, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[63px] right-[10px] kiki-spin-slow pointer-events-none hidden md:block"
-        >
-          <img
-            src="/10YEARSOFKIKIS_STAMP.png"
-            alt=""
-            aria-hidden
-            width={388}
-            height={388}
-            className="block select-none"
-            style={{
-              width: 388,
-              height: 388,
-              filter: "brightness(0) invert(1)",
-            }}
-          />
-        </motion.div>
-
-        {/* Mobile-only small stamp tucked into the top-right next to the wordmark */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
-          animate={{ opacity: 0.5, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[78px] right-[55px] z-0 kiki-spin-slow pointer-events-none md:hidden"
-        >
-          <img
-            src="/10YEARSOFKIKIS_STAMP.png"
-            alt=""
-            aria-hidden
-            width={118}
-            height={118}
-            className="block select-none"
-            style={{
-              width: 118,
-              height: 118,
-              animation: "kiki-spin-slow 18s linear infinite",
-              transformOrigin: "50% 50%",
-              filter: "brightness(0) invert(1)",
-            }}
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 0.2, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute bottom-[76px] left-6 md:left-16 kiki-float pointer-events-none hidden sm:block"
-        >
-          <PalmFan size={240} color="var(--kiki-cream)" />
-        </motion.div>
-
-        <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="kiki-container relative text-[var(--kiki-cream)] pt-28 md:pt-36 pb-12 md:pb-20 min-h-[100svh] md:min-h-[60svh] flex flex-col"
+          className="kiki-container relative text-[var(--kiki-cream)] pt-28 md:pt-36 pb-12 md:pb-20 min-h-[100svh] md:min-h-[100svh] flex flex-col"
         >
           <div
             aria-hidden
@@ -208,36 +154,17 @@ export default function App() {
               scriptColor="var(--kiki-yellow)"
             />
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
-              className="italic text-[1.05rem] sm:text-[1.35rem] md:text-[2.025rem] mt-6 md:mt-10 max-w-3xl text-[var(--kiki-cream)] px-2"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              A place where the day unfolds effortlessly and every moment flows
-              into the next.
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 0.85, y: 0 }}
-              transition={{ duration: 1, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 md:mt-6 max-w-xl text-[0.85rem] md:text-[0.9rem] text-[var(--kiki-cream)] px-2"
-            >
-              From sun-soaked mornings on the beach to long afternoons around
-              the table, and into nights filled with music and energy — KIKI'S
-              is more than a destination. It is a rhythm, a feeling, a shared
-              experience.
-            </motion.p>
-
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 scale-90 origin-top w-full sm:w-auto items-center"
+              className="mt-20 md:mt-24 flex flex-col gap-4 scale-90 origin-top w-full items-center"
             >
-              <Button variant="primary" href="#book">
+              <Button
+                variant="primary"
+                href="/login"
+                className="text-[0.9rem] px-[2.52rem] py-[1.05rem]"
+              >
                 Book Now
               </Button>
               <Button variant="ghost" href="#members">
@@ -258,27 +185,6 @@ export default function App() {
             <ArrowDown size={14} className="animate-bounce" />
           </motion.a>
         </motion.div>
-      </section>
-
-      {/* ============================================================
-          MARQUEE STRIP — transition
-         ============================================================ */}
-      <section className="bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] py-2 md:py-3 overflow-hidden border-y border-[var(--kiki-ink)]/10">
-        <div className="kiki-marquee">
-          {Array.from({ length: 2 }).map((_, g) => (
-            <div key={g} className="flex items-center gap-6 pr-6 shrink-0">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <span
-                  key={i}
-                  className="kiki-headline inline-flex items-center gap-6 text-base md:text-xl"
-                >
-                  Summer 2026
-                  <Sunburst size={18} color="var(--kiki-yellow)" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* ============================================================
@@ -463,88 +369,6 @@ export default function App() {
               IMG.gallery8,
             ]}
           />
-        </div>
-      </section>
-
-      {/* ============================================================
-          NIGHTS — the high-contrast dark moment
-         ============================================================ */}
-      <section className="relative py-24 md:py-32 px-6 bg-[var(--kiki-ink)] text-[var(--kiki-cream)] overflow-hidden">
-        {/* Glowing yellow rim along the section bottom for night-sky horizon feel */}
-        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--kiki-yellow)]/60 to-transparent pointer-events-none" />
-        {/* Yellow accent — only colored shape kept in this section */}
-        <DiamondBurst
-          size={120}
-          color="var(--kiki-yellow)"
-          className="absolute top-12 right-12 opacity-40 hidden md:block kiki-spin-slow pointer-events-none"
-        />
-
-        <div className="kiki-container relative grid md:grid-cols-2 gap-12 items-center">
-          <div className="text-center md:text-left">
-            <Reveal>
-              <p className="kiki-eyebrow opacity-85 inline-flex items-center gap-3">
-                <span className="h-px w-8 bg-[var(--kiki-yellow)]/70" />
-                After Dark
-              </p>
-            </Reveal>
-            <Reveal
-              delay={0.1}
-              as="h2"
-              className="mt-3"
-              style={{ fontWeight: 900, lineHeight: 0.95 }}
-            >
-              <TextMask text="Nights Made" />
-              <br />
-              <span
-                className="kiki-subheader uppercase text-[var(--kiki-yellow)]"
-                style={{ fontWeight: 700, lineHeight: 0.95 }}
-              >
-                <TextMask text="For Dancing." delay={0.2} />
-              </span>
-            </Reveal>
-            <Reveal delay={0.3}>
-              <p className="mt-6 text-lg opacity-80 max-w-md mx-auto md:mx-0">
-                When the sun dips, KIKI'S shifts. Residents, guest DJs, and a
-                programme curated for the long nights of the North Coast.
-              </p>
-            </Reveal>
-            <Reveal delay={0.4}>
-              <div className="mt-8 flex justify-center md:justify-start">
-                <Button variant="yellow">Tonight's Line-up</Button>
-              </div>
-            </Reveal>
-          </div>
-          <Parallax amount={40} className="relative">
-            {/* Yellow glow halo behind the photo */}
-            <div className="absolute inset-0 -m-6 rounded-[2.5rem] bg-[var(--kiki-yellow)]/15 blur-2xl pointer-events-none" />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative rounded-[2rem] overflow-hidden aspect-[4/5] ring-1 ring-[var(--kiki-cream)]/20 w-[85%] mx-auto"
-            >
-              <img
-                src={IMG.dance}
-                alt="KIKI'S nights"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-                style={{ filter: "saturate(0.8) contrast(1.05)" }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--kiki-ink)]/40 via-transparent to-transparent" />
-            </motion.div>
-            <Sunburst
-              size={140}
-              color="var(--kiki-yellow)"
-              className="absolute -top-8 -left-8 kiki-spin-slow"
-            />
-            {/* Tag chip on the photo */}
-            <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--kiki-cream)]/95 text-[var(--kiki-ink)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--kiki-terracotta)]" />
-              <span className="kiki-eyebrow text-[0.65rem]">Live Tonight</span>
-            </div>
-          </Parallax>
         </div>
       </section>
 

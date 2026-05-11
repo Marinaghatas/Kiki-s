@@ -89,7 +89,7 @@ export function Login() {
               transition={{ duration: 0.9, ease: EASE }}
               className="relative w-full max-w-lg ml-auto rounded-[2rem] bg-[var(--kiki-cream)] border border-[var(--border)] shadow-xl p-8 sm:p-10"
             >
-              <p className="kiki-eyebrow opacity-70">Sign In</p>
+              <p className="kiki-eyebrow opacity-100">Sign In</p>
               <h2
                 className="mt-3 text-3xl sm:text-4xl"
                 style={{ fontWeight: 900, lineHeight: 0.95 }}
@@ -103,11 +103,11 @@ export function Login() {
                 </span>
               </h2>
 
-              <p className="kiki-body-thin mt-3 text-sm opacity-75">
+              <p className="mt-3 text-sm font-medium opacity-95">
                 New user?{" "}
                 <Link
                   to="/login#create"
-                  className="text-[var(--kiki-terracotta)] hover:underline underline-offset-4"
+                  className="text-[var(--kiki-terracotta)] font-medium hover:underline underline-offset-4"
                 >
                   Create an account
                 </Link>
@@ -117,7 +117,7 @@ export function Login() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="kiki-eyebrow text-[0.65rem] opacity-70"
+                    className="kiki-eyebrow text-[0.7rem] opacity-100"
                   >
                     Email Address
                   </label>
@@ -129,14 +129,14 @@ export function Login() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-2 w-full px-4 py-3 rounded-2xl bg-white border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--kiki-terracotta)]/40 focus:border-[var(--kiki-terracotta)] transition placeholder:text-[var(--kiki-ink)]/40"
+                    className="mt-2 w-full px-4 py-3 rounded-2xl bg-white border border-[var(--border)] text-[var(--kiki-ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--kiki-terracotta)]/40 focus:border-[var(--kiki-terracotta)] transition placeholder:text-[var(--kiki-ink)]/55 placeholder:font-normal"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="password"
-                    className="kiki-eyebrow text-[0.65rem] opacity-70"
+                    className="kiki-eyebrow text-[0.7rem] opacity-100"
                   >
                     Password
                   </label>
@@ -149,7 +149,7 @@ export function Login() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full px-4 py-3 pr-11 rounded-2xl bg-white border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--kiki-terracotta)]/40 focus:border-[var(--kiki-terracotta)] transition placeholder:text-[var(--kiki-ink)]/40"
+                      className="w-full px-4 py-3 pr-11 rounded-2xl bg-white border border-[var(--border)] text-[var(--kiki-ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--kiki-terracotta)]/40 focus:border-[var(--kiki-terracotta)] transition placeholder:text-[var(--kiki-ink)]/55 placeholder:font-normal"
                     />
                     <button
                       type="button"
@@ -190,12 +190,12 @@ export function Login() {
                         </svg>
                       )}
                     </span>
-                    <span className="kiki-body-thin text-sm">Remember me</span>
+                    <span className="text-sm font-medium opacity-95">Remember me</span>
                   </label>
 
                   <a
                     href="#forgot"
-                    className="kiki-body-thin text-sm text-[var(--kiki-terracotta)] hover:underline underline-offset-4"
+                    className="text-sm font-medium text-[var(--kiki-terracotta)] hover:underline underline-offset-4"
                   >
                     Forgot password?
                   </a>
@@ -211,7 +211,7 @@ export function Login() {
                 </button>
               </form>
 
-              <p className="kiki-body-thin mt-8 text-xs text-center opacity-60 leading-relaxed">
+              <p className="mt-8 text-xs text-center opacity-90 leading-relaxed font-medium">
                 Protected by Tali and subject to the{" "}
                 <a href="#privacy" className="underline underline-offset-4 hover:text-[var(--kiki-terracotta)]">
                   Privacy Policy

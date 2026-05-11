@@ -114,7 +114,10 @@ export function HouseRulesModal({ open, onClose }: Props) {
                 </ul>
               </section>
 
-              <p className="mt-10 text-sm opacity-70 kiki-subheader">
+              <p
+                className="mt-10 text-sm opacity-70 kiki-subheader"
+                style={{ fontWeight: 500 }}
+              >
                 Thank you for keeping the KIKI'S spirit alive.
               </p>
             </div>

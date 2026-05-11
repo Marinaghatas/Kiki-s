@@ -17,7 +17,7 @@ type NavItem =
 
 // Primary entries — always visible inline as direct buttons in the navbar.
 const primaryItems: NavItem[] = [
-  { kind: "to", to: "/events", label: "Events" },
+  { kind: "to", to: "/events", label: "Program" },
   { kind: "section", section: "members", label: "Membership" },
   { kind: "action", action: "rules", label: "House Rules" },
 ];
@@ -26,8 +26,7 @@ const primaryItems: NavItem[] = [
 const secondaryItems: NavItem[] = [
   { kind: "section", section: "gallery", label: "Gallery" },
   { kind: "to", to: "/kikis-white", label: "Kiki's White" },
-  { kind: "to", to: "/login", label: "Login" },
-  { kind: "cta", href: "#book", label: "Book Now" },
+  { kind: "cta", href: "/login", label: "Book Now" },
 ];
 
 export function Navbar() {
@@ -188,6 +187,19 @@ export function Navbar() {
         </button>
       );
     }
+    if (item.kind === "cta") {
+      return (
+        <a
+          key={item.label}
+          href={item.href}
+          className="group relative inline-flex items-center justify-center gap-2 bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] kiki-eyebrow whitespace-nowrap px-5 py-2.5 rounded-full overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
+        >
+          <span className="absolute inset-0 -translate-x-full bg-[var(--kiki-ink)] transition-transform duration-400 ease-out group-hover:translate-x-0" />
+          <span className="relative z-10">{item.label}</span>
+          <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-[var(--kiki-yellow)] group-hover:scale-150 transition-transform" />
+        </a>
+      );
+    }
     return null;
   };
 
@@ -270,8 +282,8 @@ export function Navbar() {
         <nav
           className={`transition-all duration-300 ${
             isScrolled
-              ? "bg-[var(--kiki-cream)]/95 backdrop-blur-xl border-b border-[var(--border)] shadow-sm"
-              : "bg-[var(--kiki-cream)]/70 backdrop-blur-md"
+              ? "bg-[var(--kiki-cream)]/55 backdrop-blur-xl border-b border-[var(--border)]/40 shadow-sm"
+              : "bg-[var(--kiki-cream)]/25 backdrop-blur-md"
           }`}
         >
           <div className="kiki-container">
@@ -306,7 +318,13 @@ export function Navbar() {
                   {primaryItems.map(renderInline)}
                 </div>
 
-                {/* Hamburger trigger — right edge, all breakpoints */}
+                {/* Desktop only — secondary items also rendered inline so the
+                    full nav is direct (no burger needed at md+). */}
+                <div className="hidden md:flex items-center gap-5 md:gap-7">
+                  {secondaryItems.map(renderInline)}
+                </div>
+
+                {/* Hamburger trigger — visible only below md (mobile/tablet) */}
                 <button
                   ref={triggerRef}
                   type="button"
@@ -315,7 +333,7 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-controls="primary-navigation"
                   onClick={() => setOpen((v) => !v)}
-                  className="relative p-2 text-[var(--kiki-ink)] hover:text-[var(--kiki-terracotta)] transition-colors"
+                  className="relative p-2 text-[var(--kiki-ink)] hover:text-[var(--kiki-terracotta)] transition-colors md:hidden"
                 >
                   <span className="relative inline-block w-[22px] h-[22px]">
                     <Menu
