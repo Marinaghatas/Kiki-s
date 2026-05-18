@@ -11,7 +11,6 @@ import {
   WavyStripesPattern,
   CheckerPattern,
   LeafClusterPattern,
-  CranePattern,
   PaintedStripesPattern,
   WavyLinesDotsPattern,
   FishScalePattern,
@@ -25,7 +24,7 @@ import {
   HoverLift,
   TextMask,
 } from "./components/Motion";
-import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDown, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
@@ -167,14 +166,14 @@ export default function App() {
               >
                 Book Now
               </Button>
-              <Button variant="ghost" href="#members">
+              <Button variant="ghost" href="/memberships">
                 Join Members Club
               </Button>
             </motion.div>
           </div>
 
           <motion.a
-            href="#members"
+            href="#welcome"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.7 }}
             transition={{ duration: 1, delay: 2.3 }}
@@ -188,22 +187,85 @@ export default function App() {
       </section>
 
       {/* ============================================================
+          INTRO — KIKI'S + Location (image left, text right on desktop;
+          stacked + centered on mobile)
+         ============================================================ */}
+      <section id="welcome" className="relative py-12 md:py-16 px-6 bg-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28">
+        <div className="kiki-container relative grid md:grid-cols-[1.6fr_1fr] gap-6 md:gap-12 items-center max-w-7xl mx-auto justify-items-center md:justify-items-stretch">
+          {/* Image — left on desktop, top on mobile */}
+          <Reveal>
+            <div className="relative rounded-none overflow-hidden aspect-[5/3] md:aspect-[16/10] mx-auto w-full md:ml-auto">
+              <img
+                src={IMG.feature}
+                alt="KIKI'S beach by the Mediterranean"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+                style={{ filter: "saturate(0.95) contrast(1.02)" }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--kiki-ink)]/20 via-transparent to-transparent pointer-events-none" />
+            </div>
+          </Reveal>
+
+          {/* Copy — right on desktop, bottom on mobile */}
+          <div className="text-center md:text-left">
+            <Reveal>
+              <p className="kiki-eyebrow opacity-80 inline-flex items-center gap-3">
+                <span className="h-px w-8 bg-[var(--kiki-terracotta)]/60" />
+                Welcome To
+              </p>
+            </Reveal>
+
+            <Reveal
+              delay={0.1}
+              as="h2"
+              className="mt-2 text-[clamp(1.75rem,5vw,3.25rem)]"
+              style={{ fontWeight: 900, lineHeight: 0.95 }}
+            >
+              <TextMask text="Kiki's Beach" />
+              <br />
+              <span
+                className="kiki-subheader uppercase text-[var(--kiki-terracotta)]"
+                style={{ fontWeight: 700, lineHeight: 0.95 }}
+              >
+                <TextMask text="On The Coast" delay={0.2} />
+              </span>
+            </Reveal>
+
+            <Reveal delay={0.4}>
+              <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--kiki-ink)]/15 bg-white/60 backdrop-blur-sm">
+                <MapPin size={16} className="text-[var(--kiki-terracotta)]" />
+                <span className="kiki-eyebrow opacity-90 text-[0.7rem]">
+                  Sidi Heneish · North Coast, Egypt
+                </span>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
           10-YEAR ANNIVERSARY STRIP
          ============================================================ */}
-      <section className="relative py-24 md:py-32 px-6 bg-[var(--kiki-cream)] overflow-hidden">
+      <section className="relative kiki-section py-12 md:py-24 px-6 bg-[var(--kiki-cream)] overflow-hidden">
+        {/* Blurred beach photo background — file lives in /public/kikis.jpg.
+            scale-110 hides the soft edges that blur creates around the bounds. */}
+        <img
+          src="/kikis.jpg"
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover scale-110 pointer-events-none"
+          style={{ filter: "blur(8px)", opacity: 0.75 }}
+        />
         {/* Sunburst (elm01) — soft accent on the left with low opacity */}
         <Sunburst
           size={260}
           color="var(--kiki-blush)"
-          className="absolute -left-16 top-16 opacity-20 hidden md:block kiki-spin-slow pointer-events-none"
+          className="absolute -left-16 top-0 opacity-30 hidden md:block kiki-spin-slow pointer-events-none"
         />
-        {/* Palm fan (elm04) — anchored to the right edge with low opacity */}
-        <PalmFan
-          size={220}
-          color="var(--kiki-blush)"
-          className="absolute -right-10 top-10 opacity-20 hidden md:block kiki-float pointer-events-none"
-        />
-        <div className="kiki-container relative grid md:grid-cols-[auto_1fr] items-center gap-12 text-center md:text-left">
+        <div className="kiki-container relative grid md:grid-cols-[auto_1fr] items-center justify-center gap-12 text-center md:text-left max-w-5xl mx-auto">
           <div className="relative mx-auto md:mx-0">
             <motion.div
               initial={{ opacity: 0, scale: 0.7 }}
@@ -247,81 +309,9 @@ export default function App() {
       </section>
 
       {/* ============================================================
-          MEMBERS CLUB — the PDF's featured CTA
-          (Replaces the previous Featured Experiences events grid.)
-         ============================================================ */}
-      <section
-        id="members"
-        className="relative py-28 md:py-36 px-6 bg-[var(--kiki-terracotta)] text-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28"
-      >
-        {/* Crane brand pattern (pg 11 reference, top-right tile) */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.04]">
-          <CranePattern color="var(--kiki-cream)" />
-        </div>
-        {/* Top + bottom hairlines for editorial framing */}
-        <div className="absolute inset-x-0 top-0 h-px bg-[var(--kiki-cream)]/25" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-[var(--kiki-cream)]/25" />
-
-        {/* Graphic-element corner accents */}
-        <Mandala
-          size={364}
-          color="var(--kiki-cream)"
-          className="absolute -left-40 -bottom-40 opacity-[0.08] kiki-spin-slow"
-        />
-        <Sunburst
-          size={180}
-          color="var(--kiki-yellow)"
-          className="absolute -top-10 right-8 opacity-40 kiki-float"
-        />
-        <PalmFan
-          size={200}
-          color="var(--kiki-cream)"
-          className="absolute bottom-10 right-6 opacity-10 hidden md:block kiki-float pointer-events-none"
-        />
-
-        <div className="kiki-container relative max-w-4xl text-center">
-          <Reveal>
-            <span className="kiki-eyebrow opacity-90 inline-flex items-center gap-3">
-              <span className="h-px w-8 bg-[var(--kiki-yellow)]" />
-              Exclusive Access
-              <span className="h-px w-8 bg-[var(--kiki-yellow)]" />
-            </span>
-          </Reveal>
-          <Reveal
-            delay={0.1}
-            as="h2"
-            className="mt-4"
-            style={{ fontWeight: 900, lineHeight: 0.95 }}
-          >
-            <TextMask text="Join The" />
-          </Reveal>
-          <Reveal delay={0.3}>
-            <p
-              className="kiki-subheader uppercase text-5xl md:text-7xl text-[var(--kiki-yellow)] mt-0"
-              style={{ lineHeight: 0.95, fontWeight: 700 }}
-            >
-              Members Club
-            </p>
-          </Reveal>
-          <Reveal delay={0.4}>
-            <p className="mt-8 text-lg md:text-xl opacity-90 max-w-xl mx-auto">
-              Priority reservations, private events, and season-long perks
-              reserved for our inner circle. Applications open for summer 2026.
-            </p>
-          </Reveal>
-          <Reveal delay={0.5}>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="yellow">Apply Now</Button>
-              <Button variant="ghost">Member Benefits</Button>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ============================================================
           GALLERY — editorial masonry-ish grid
          ============================================================ */}
-      <section id="gallery" className="relative py-24 md:py-32 px-6 bg-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28">
+      <section id="gallery" className="relative kiki-section px-6 pt-16 md:pt-24 bg-[var(--kiki-cream)] overflow-hidden scroll-mt-24 md:scroll-mt-28">
         {/* Sun on the right — the only decorative element kept */}
         <Sunburst
           size={180}
@@ -375,7 +365,7 @@ export default function App() {
       {/* ============================================================
           TESTIMONIALS
          ============================================================ */}
-      <section className="relative py-16 md:py-20 px-6 bg-[var(--kiki-blush)] overflow-hidden">
+      <section className="relative kiki-section px-6 bg-[var(--kiki-blush)] overflow-hidden">
         {/* Distinct testimonials texture — soft ribbon swirls anchored to the corners */}
         <div className="absolute inset-0 pointer-events-none opacity-30">
           <RibbonSwirlsPattern color="var(--kiki-soft-pink)" bg="transparent" />
@@ -518,7 +508,7 @@ function GallerySlider({ images }: { images: string[] }) {
         {images.map((src, i) => (
           <motion.div
             key={i}
-            className="relative shrink-0 snap-center rounded-2xl overflow-hidden group cursor-pointer w-[64%] sm:w-[42%] md:w-[38%] lg:w-[33%] aspect-[4/3]"
+            className="relative shrink-0 snap-center rounded-2xl overflow-hidden group cursor-pointer w-[64%] sm:w-[42%] md:w-[38%] lg:w-[33%] aspect-[4/3] shadow-[var(--shadow-rest)] hover:shadow-[var(--shadow-lift)] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -529,12 +519,12 @@ function GallerySlider({ images }: { images: string[] }) {
               alt={`Gallery ${i + 1}`}
               loading="lazy"
               decoding="async"
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.06 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="w-full h-full object-cover"
               style={{ filter: "saturate(0.9) contrast(1.02)" }}
             />
-            <div className="absolute inset-0 bg-[var(--kiki-terracotta)]/0 group-hover:bg-[var(--kiki-terracotta)]/30 transition-colors" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--kiki-ink)]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </motion.div>
         ))}
       </div>
@@ -546,10 +536,10 @@ function GallerySlider({ images }: { images: string[] }) {
               key={i}
               onClick={() => scrollToIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all ${
+              className={`h-1.5 rounded-full transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 i === activeIndex
                   ? "w-8 bg-[var(--kiki-terracotta)]"
-                  : "w-3 bg-[var(--kiki-ink)]/20 hover:bg-[var(--kiki-ink)]/40"
+                  : "w-3 bg-[var(--kiki-ink)]/20 hover:bg-[var(--kiki-ink)]/40 hover:w-5"
               }`}
             />
           ))}
@@ -558,14 +548,14 @@ function GallerySlider({ images }: { images: string[] }) {
           <button
             onClick={prev}
             aria-label="Previous slide"
-            className="w-11 h-11 rounded-full border border-[var(--kiki-ink)]/20 flex items-center justify-center text-[var(--kiki-ink)] hover:bg-[var(--kiki-ink)] hover:text-[var(--kiki-cream)] transition-colors"
+            className="w-11 h-11 rounded-full border border-[var(--kiki-ink)]/15 bg-white/70 backdrop-blur-sm flex items-center justify-center text-[var(--kiki-ink)] shadow-[var(--shadow-rest)] hover:bg-[var(--kiki-ink)] hover:text-[var(--kiki-cream)] hover:shadow-[var(--shadow-soft)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             <ChevronLeft size={20} />
           </button>
           <button
             onClick={next}
             aria-label="Next slide"
-            className="w-11 h-11 rounded-full border border-[var(--kiki-ink)]/20 flex items-center justify-center text-[var(--kiki-ink)] hover:bg-[var(--kiki-ink)] hover:text-[var(--kiki-cream)] transition-colors"
+            className="w-11 h-11 rounded-full border border-[var(--kiki-ink)]/15 bg-white/70 backdrop-blur-sm flex items-center justify-center text-[var(--kiki-ink)] shadow-[var(--shadow-rest)] hover:bg-[var(--kiki-ink)] hover:text-[var(--kiki-cream)] hover:shadow-[var(--shadow-soft)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             <ChevronRight size={20} />
           </button>

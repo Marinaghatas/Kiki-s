@@ -33,7 +33,7 @@ export function EventCard({
   const isDark = tone === "terracotta" || tone === "ink";
   return (
     <article
-      className={`group relative rounded-[2rem] overflow-hidden border border-[var(--border)] transition-all duration-500 hover:-translate-y-1.5 ${tones[tone]} ${className}`}
+      className={`kiki-card group rounded-[2rem] overflow-hidden ${tones[tone]} ${className}`}
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
@@ -41,16 +41,16 @@ export function EventCard({
           alt={title}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="kiki-img-zoom w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
         {badge && (
-          <span className="absolute top-4 left-4 kiki-eyebrow text-[0.65rem] bg-[var(--kiki-yellow)] text-[var(--kiki-ink)] px-3 py-1.5 rounded-full">
+          <span className="absolute top-4 left-4 kiki-eyebrow text-[0.65rem] bg-[var(--kiki-yellow)] text-[var(--kiki-ink)] px-3 py-1.5 rounded-full shadow-[var(--shadow-soft)]">
             {badge}
           </span>
         )}
         <span
-          className={`absolute top-4 right-4 kiki-eyebrow text-[0.7rem] px-3 py-1.5 rounded-full ${
+          className={`absolute top-4 right-4 kiki-eyebrow text-[0.7rem] px-3 py-1.5 rounded-full shadow-[var(--shadow-soft)] ${
             isDark ? "bg-[var(--kiki-cream)] text-[var(--kiki-ink)]" : "bg-[var(--kiki-ink)] text-[var(--kiki-cream)]"
           }`}
         >
@@ -76,14 +76,14 @@ export function EventCard({
         </div>
 
         <button
-          className={`mt-6 w-full inline-flex items-center justify-between px-5 py-3 rounded-full kiki-eyebrow transition-colors ${
+          className={`mt-6 w-full inline-flex items-center justify-between px-5 py-3 rounded-full kiki-eyebrow transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:gap-3 ${
             isDark
               ? "bg-[var(--kiki-cream)] text-[var(--kiki-ink)] hover:bg-[var(--kiki-yellow)]"
               : "bg-[var(--kiki-ink)] text-[var(--kiki-cream)] hover:bg-[var(--kiki-terracotta)]"
           }`}
         >
           Reserve
-          <ArrowUpRight size={16} />
+          <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </button>
       </div>
     </article>

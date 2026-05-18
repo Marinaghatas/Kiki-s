@@ -1,7 +1,12 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-size: 16px;
+  /* Root font-size is the lever for the whole site. Setting it to 14.4px
+     (90% of 16px) scales every rem-based value — headings, paragraph copy,
+     button padding, spacing utilities, container widths, section padding —
+     down by 10%. vw-based clamp tracks remain viewport-relative so the
+     layout still adapts. */
+  --font-size: 14.4px;
 
   /* ============================================================
      KIKI'S SUMMER 2026 — Brand tokens (from PDF guidelines)
@@ -86,6 +91,19 @@
   --font-body:    'Roc Grotesk', 'Archivo', 'Inter', system-ui, sans-serif;                            /* body, titles */
   --font-serif:   'Awesome Serif', 'DM Serif Display', 'Playfair Display', Georgia, serif;             /* subheaders, italic */
   --font-script:  'Scribo Brush Pro', 'Caveat Brush', 'Homemade Apple', cursive;                       /* accent */
+
+  /* Elevation tokens — calm, layered shadows for premium depth */
+  --shadow-rest:  0 1px 2px rgba(17, 17, 17, 0.04), 0 4px 12px rgba(17, 17, 17, 0.04);
+  --shadow-soft:  0 6px 20px -8px rgba(17, 17, 17, 0.10), 0 2px 6px rgba(17, 17, 17, 0.04);
+  --shadow-lift:  0 22px 50px -18px rgba(17, 17, 17, 0.22), 0 8px 18px -10px rgba(17, 17, 17, 0.12);
+  --shadow-glow:  0 0 0 1px rgba(227, 95, 64, 0.18), 0 18px 40px -16px rgba(227, 95, 64, 0.30);
+
+  /* Motion tokens — keep timings and easings consistent across components */
+  --ease-out-soft:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --dur-fast:   180ms;
+  --dur-base:   320ms;
+  --dur-slow:   520ms;
 }
 
 @theme inline {
@@ -157,6 +175,23 @@
     font-size: var(--font-size);
     scroll-behavior: smooth;
     overflow-x: hidden;
+    /* Offset for the fixed translucent navbar so anchor jumps don't hide under it. */
+    scroll-padding-top: 96px;
+  }
+
+  /* Calm, on-brand selection color */
+  ::selection {
+    background: var(--kiki-terracotta);
+    color: var(--kiki-cream);
+  }
+
+  /* Replace browser default focus rings with a softer brand ring.
+     Only shows for keyboard users; mouse clicks stay clean. */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid var(--kiki-terracotta);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   /* Never let a stray child blow out the viewport on mobile. */
@@ -329,6 +364,90 @@
     white-space: nowrap;
     will-change: transform;
   }
+
+  /* ----------------------------------------------------------
+     Layout primitives — modern, consistent rhythm
+     ---------------------------------------------------------- */
+
+  /* Section vertical padding — fluid clamp keeps mobile compact and
+     desktop airy without per-section overrides. */
+  .kiki-section {
+    padding-top: clamp(2rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2rem, 5vw, 4.5rem);
+  }
+  .kiki-section-tight {
+    padding-top: clamp(1.5rem, 3.5vw, 3rem);
+    padding-bottom: clamp(1.5rem, 3.5vw, 3rem);
+  }
+
+  /* Card primitive — soft elevation, gentle hover lift + shadow ramp.
+     Add `kiki-card-static` modifier when a card shouldn't lift on hover. */
+  .kiki-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-rest);
+    transition:
+      transform var(--dur-base) var(--ease-out-soft),
+      box-shadow var(--dur-base) var(--ease-out-soft),
+      border-color var(--dur-base) var(--ease-out-soft);
+    will-change: transform;
+  }
+  .kiki-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(17, 17, 17, 0.18);
+  }
+  .kiki-card-static:hover {
+    transform: none;
+    box-shadow: var(--shadow-rest);
+  }
+
+  /* Inline link with an animated underline that grows from left on hover. */
+  .kiki-link {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--dur-base) var(--ease-out-soft);
+  }
+  .kiki-link::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform-origin: right center;
+    transform: scaleX(0);
+    transition: transform var(--dur-base) var(--ease-out-soft);
+  }
+  .kiki-link:hover::after,
+  .kiki-link:focus-visible::after {
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+
+  /* Image utility — calm zoom on parent .group hover. */
+  .kiki-img-zoom {
+    transition: transform var(--dur-slow) var(--ease-out-soft),
+                filter   var(--dur-base) var(--ease-out-soft);
+    will-change: transform;
+  }
+  .group:hover .kiki-img-zoom { transform: scale(1.045); }
+}
+
+/* Honor reduced-motion for global hover micro-interactions too. */
+@media (prefers-reduced-motion: reduce) {
+  .kiki-card,
+  .kiki-card:hover,
+  .kiki-img-zoom,
+  .group:hover .kiki-img-zoom {
+    transform: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
 }
 
 @keyframes kiki-marquee {

@@ -49,7 +49,7 @@ export function ComingSoon({ eyebrow, title, singleLine = false }: Props) {
             <Reveal
               delay={0.1}
               as="h1"
-              className="mt-5 text-center w-full px-[0.1em] text-[clamp(2rem,11vw,7.5rem)] break-words"
+              className="mt-2 w-full flex justify-center text-center text-[clamp(1.5rem,7vw,5rem)] whitespace-nowrap leading-[0.9]"
               style={{ fontWeight: 900 }}
             >
               <TextMask text={title} />
@@ -58,7 +58,7 @@ export function ComingSoon({ eyebrow, title, singleLine = false }: Props) {
             <Reveal
               delay={0.1}
               as="h1"
-              className="mt-5 text-center w-full flex flex-col items-center text-[clamp(2rem,9vw,7.5rem)] leading-[0.95]"
+              className="mt-3 text-center w-full flex flex-col items-center text-[clamp(2rem,9vw,7.5rem)] leading-[0.9]"
               style={{ fontWeight: 900 }}
             >
               {title.split(" ").map((word, i) => (
@@ -71,22 +71,15 @@ export function ComingSoon({ eyebrow, title, singleLine = false }: Props) {
 
           <Reveal delay={0.3}>
             <p
-              className="kiki-subheader text-[clamp(1.5rem,6vw,3.75rem)] mt-8 text-[var(--kiki-terracotta)] text-center"
-              style={{ lineHeight: 1.05, fontWeight: 700 }}
+              className="kiki-subheader text-[clamp(1.5rem,6vw,3.75rem)] -mt-4 md:-mt-9 text-[var(--kiki-terracotta)] text-center"
+              style={{ lineHeight: 1, fontWeight: 700 }}
             >
               See you in Summer 2026!
             </p>
           </Reveal>
 
           <Reveal delay={0.45}>
-            <p className="mt-8 max-w-xl mx-auto opacity-75 text-base md:text-lg text-center">
-              We're putting the finishing touches on this season. Sign up for
-              the Members Club to be the first to know when bookings open.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.6}>
-            <div className="mt-6 md:mt-7 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="mt-3 flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button variant="primary" href="/">
                 Back to Home
               </Button>

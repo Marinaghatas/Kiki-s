@@ -24,9 +24,12 @@ export function TestimonialCard({
 }: TestimonialCardProps) {
   return (
     <figure
-      className={`relative rounded-[1.25rem] p-5 md:p-6 border border-[var(--border)] ${tones[tone]}`}
+      className={`kiki-card group rounded-[1.25rem] p-5 md:p-6 ${tones[tone]}`}
     >
-      <Quote className="opacity-30 mb-2" size={20} />
+      <Quote
+        className="opacity-30 mb-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-60 group-hover:-rotate-6"
+        size={20}
+      />
       <blockquote className="kiki-subheader text-sm md:text-base leading-snug">
         “{quote}”
       </blockquote>
@@ -36,7 +39,7 @@ export function TestimonialCard({
           alt={name}
           loading="lazy"
           decoding="async"
-          className="w-9 h-9 rounded-full object-cover"
+          className="w-9 h-9 rounded-full object-cover ring-1 ring-[var(--kiki-ink)]/10 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
         />
         <div>
           <div className="kiki-eyebrow text-xs tracking-[0.08em]">

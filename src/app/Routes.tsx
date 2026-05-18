@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import App from "./App";
 import { ComingSoon } from "./pages/ComingSoon";
 import { Login } from "./pages/Login";
+import { Membership } from "./pages/Membership";
 import { ScrollToTop } from "./components/ScrollToTop";
 
 export function AppRoutes() {
@@ -10,15 +11,12 @@ export function AppRoutes() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<App />} />
-        <Route
-          path="/memberships"
-          element={
-            <ComingSoon eyebrow="Memberships" title="The Members Club" />
-          }
-        />
+        <Route path="/memberships" element={<Membership />} />
         <Route
           path="/events"
-          element={<ComingSoon eyebrow="Events" title="Summer Program" />}
+          element={
+            <ComingSoon eyebrow="Events" title="Summer Program" singleLine />
+          }
         />
         <Route
           path="/kikis-white"

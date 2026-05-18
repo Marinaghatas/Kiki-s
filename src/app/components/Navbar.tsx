@@ -18,7 +18,7 @@ type NavItem =
 // Primary entries — always visible inline as direct buttons in the navbar.
 const primaryItems: NavItem[] = [
   { kind: "to", to: "/events", label: "Program" },
-  { kind: "section", section: "members", label: "Membership" },
+  { kind: "to", to: "/memberships", label: "Membership" },
   { kind: "action", action: "rules", label: "House Rules" },
 ];
 
@@ -282,8 +282,8 @@ export function Navbar() {
         <nav
           className={`transition-all duration-300 ${
             isScrolled
-              ? "bg-[var(--kiki-cream)]/55 backdrop-blur-xl border-b border-[var(--border)]/40 shadow-sm"
-              : "bg-[var(--kiki-cream)]/25 backdrop-blur-md"
+              ? "bg-[var(--kiki-cream)]/55 backdrop-blur-xl border-b border-[var(--border)]/30 shadow-sm"
+              : "bg-[var(--kiki-cream)]/30 backdrop-blur-md"
           }`}
         >
           <div className="kiki-container">
